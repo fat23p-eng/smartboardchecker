@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ระบบตรวจสอบวาระกรรมการสหกรณ์อัจฉริยะ</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0B2D6E;--navy2:#164491;--navy3:#2059B8;--navy4:#3B7FE0;
+  --orange:#E07020;--orange2:#F08030;--orange-lt:#FFF3E8;--orange-md:#FCDCB8;
+  --white:#FFFFFF;--bg:#F0F5FF;
+  --ink:#0B1F40;--ink2:#2D4070;--ink3:#5A72A0;
+  --rule:#C8D8EE;--rule2:#DCE8F8;
+  --green:#1A6B3A;--green-bg:#EAF5EE;--green-bd:#7FCC99;
+  --amber:#7A4A00;--amber-bg:#FFF6E0;--amber-bd:#F0C060;
+  --red:#A81C1C;--red-bg:#FFF0F0;--red-bd:#F09090;
+  --purple:#5B2FA0;--purple-bg:#F5EFFE;--purple-bd:#C4A0F0;
+  --font:'Sarabun',sans-serif;
+  --grotesk:'Space Grotesk',sans-serif;
+  --serif:'Noto Serif Thai',serif;
+  --sh:0 1px 3px rgba(11,45,110,.08),0 4px 14px rgba(11,45,110,.06);
+  --sh2:0 8px 32px rgba(11,45,110,.12);
+}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:100vh;padding:0 0 80px;overflow-x:hidden}
+
+/* ── Topbar ── */
+.topbar{
+  background:var(--navy);
+  padding:10px 20px;
+  display:flex;align-items:center;gap:10px;
+  border-bottom:2px solid var(--orange);
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(11,45,110,.25);
+}
+.seal{width:34px;height:34px;flex-shrink:0;animation:spinIn .6s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes spinIn{from{opacity:0;transform:scale(0) rotate(-180deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.tb-text{flex:1}
+.tb-sub{font-family:var(--grotesk);font-size:9.5px;font-weight:500;color:rgba(255,255,255,.5);letter-spacing:1.2px;text-transform:uppercase}
+.tb-title{font-family:var(--grotesk);font-size:clamp(10px,2.5vw,13px);font-weight:600;color:#fff;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-badge{
+  font-family:var(--grotesk);font-size:9px;font-weight:600;
+  background:var(--orange);color:#fff;
+  border-radius:3px;padding:2px 7px;letter-spacing:.8px;text-transform:uppercase;
+  animation:pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+
+/* ── Hero ── */
+.hero{
+  position:relative;overflow:hidden;
+  background:var(--navy);
+  padding:40px 20px 36px;text-align:center;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(32,89,184,.15) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(32,89,184,.15) 1px,transparent 1px);
+  background-size:32px 32px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);
+}
+.hero-glow{
+  position:absolute;
+  width:400px;height:200px;
+  background:radial-gradient(ellipse,rgba(224,112,32,.2) 0%,transparent 70%);
+  bottom:-40px;left:50%;transform:translateX(-50%);
+}
+.law-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:20px;padding:4px 14px;
+  font-family:var(--grotesk);font-size:11px;font-weight:500;
+  color:rgba(255,255,255,.8);letter-spacing:.3px;
+  margin-bottom:18px;position:relative;
+  backdrop-filter:blur(4px);
+  animation:fadeDown .5s .1s ease both;
+}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.law-dot{width:6px;height:6px;border-radius:50%;background:var(--orange2);animation:pulse 1.5s infinite}
+.hero h1{
+  font-family:var(--grotesk);font-size:clamp(15px,3.8vw,22px);
+  font-weight:700;color:#fff;line-height:1.4;
+  margin-bottom:6px;position:relative;
+  animation:fadeUp .5s .2s ease both;
+}
+.hero h1 em{
+  font-style:normal;color:#FFFFFF;
+}
+.hero-sub{
+  font-size:13px;color:rgba(255,255,255,.6);line-height:1.65;
+  position:relative;animation:fadeUp .5s .3s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ── Orange strip ── */
+.strip{height:3px;background:linear-gradient(90deg,var(--navy3),var(--orange2),var(--navy3))}
+
+/* ── Body ── */
+.body{max-width:620px;margin:0 auto;padding:22px 16px 0}
+
+/* ── Step indicator ── */
+.steps{display:flex;align-items:center;gap:0;margin-bottom:18px}
+.step-item{flex:1;display:flex;align-items:center;gap:0}
+.step-dot{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--grotesk);font-size:11px;font-weight:700;
+  flex-shrink:0;transition:.3s;
+}
+.step-dot.active{background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(11,45,110,.3)}
+.step-dot.done{background:var(--orange);color:#fff}
+.step-dot.inactive{background:var(--rule2);color:var(--ink3);border:1.5px solid var(--rule)}
+.step-line{flex:1;height:2px;background:var(--rule);margin:0 4px}
+.step-line.done{background:var(--orange)}
+.step-label{font-size:10px;color:var(--ink3);margin-top:3px;text-align:center;font-weight:500;white-space:nowrap}
+
+/* ── Card ── */
+.card{
+  background:var(--white);border:1px solid var(--rule);border-radius:14px;
+  padding:22px;margin-bottom:14px;box-shadow:var(--sh);
+  transition:box-shadow .2s;
+}
+.card:focus-within{box-shadow:var(--sh2)}
+.card-hd{
+  display:flex;align-items:center;gap:10px;margin-bottom:18px;
+}
+.card-hd-icon{
+  width:32px;height:32px;border-radius:8px;
+  background:linear-gradient(135deg,var(--navy),var(--navy3));
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+  flex-shrink:0;
+}
+.card-hd-text{font-family:var(--grotesk);font-size:13px;font-weight:600;color:var(--ink)}
+.card-hd-sub{font-size:11px;color:var(--ink3);margin-top:1px}
+
+/* ── Form ── */
+.field{margin-bottom:14px}
+.field label{
+  display:block;font-size:12px;font-weight:600;color:var(--ink2);
+  margin-bottom:5px;letter-spacing:.2px;text-transform:uppercase;
+  font-family:var(--grotesk);
+}
+.field input,.field select{
+  width:100%;border:1.5px solid var(--rule);border-radius:9px;
+  padding:10px 13px;font-size:14px;font-family:var(--font);
+  color:var(--ink);background:var(--white);outline:none;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+.field input:hover,.field select:hover{border-color:var(--navy4);background:#FAFCFF}
+.field input:focus,.field select:focus{
+  border-color:var(--navy3);
+  box-shadow:0 0 0 3px rgba(32,89,184,.12);
+  background:var(--white);
+}
+.field input::placeholder{color:#A8B8CC}
+.hint{font-size:11.5px;color:var(--ink3);margin-top:4px;line-height:1.4}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.req{color:var(--orange)}
+
+/* ── Sub group ── */
+.sub-box{
+  background:linear-gradient(135deg,#F0F6FF,#EBF2FD);
+  border:1.5px solid var(--rule2);border-radius:10px;
+  padding:14px;margin-top:6px;
+  position:relative;overflow:hidden;
+}
+.sub-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--navy3),var(--navy4));
+}
+.sub-ttl{
+  font-family:var(--grotesk);font-size:11.5px;font-weight:600;
+  color:var(--navy2);margin-bottom:12px;
+  display:flex;align-items:center;gap:6px;
+}
+.sub-ttl-badge{
+  background:var(--navy);color:#fff;font-size:9px;font-weight:700;
+  border-radius:3px;padding:1px 6px;letter-spacing:.5px;
+}
+
+/* ── Button ── */
+.btn-go{
+  width:100%;
+  background:linear-gradient(135deg,var(--orange) 0%,var(--orange2) 100%);
+  color:#fff;border:none;border-radius:10px;
+  padding:14px;font-size:15px;font-weight:700;
+  font-family:var(--grotesk);cursor:pointer;
+  transition:transform .15s,box-shadow .15s;margin-top:4px;
+  box-shadow:0 4px 14px rgba(224,112,32,.35);
+  position:relative;overflow:hidden;
+  letter-spacing:.3px;
+}
+.btn-go::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);
+  pointer-events:none;
+}
+.btn-go:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(224,112,32,.4)}
+.btn-go:active{transform:scale(.99)}
+
+/* ── Result ── */
+#result{display:none}
+
+.res-hd{
+  display:flex;align-items:center;gap:14px;
+  padding-bottom:16px;border-bottom:1px solid var(--rule2);margin-bottom:18px;
+}
+.res-av{
+  width:48px;height:48px;border-radius:12px;
+  background:linear-gradient(135deg,var(--navy),var(--navy3));
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+  box-shadow:0 4px 10px rgba(11,45,110,.2);
+}
+.res-name{font-family:var(--grotesk);font-size:17px;font-weight:700;color:var(--ink)}
+.res-meta{font-size:12px;color:var(--ink3);margin-top:3px;display:flex;align-items:center;gap:6px}
+.res-pill{
+  background:var(--rule2);color:var(--ink3);
+  border-radius:10px;padding:1px 8px;font-size:10.5px;font-weight:500;
+  font-family:var(--grotesk);
+}
+
+/* ── Term badge ── */
+.tbadge{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:11px 20px;border-radius:10px;
+  font-family:var(--grotesk);font-size:19px;font-weight:700;
+  border:1.5px solid;margin-bottom:20px;
+  position:relative;overflow:hidden;
+}
+.tbadge::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:4px;border-radius:0 8px 8px 0;
+}
+.tb11{background:var(--bg);color:var(--navy);border-color:var(--rule)}.tb11::after{background:var(--navy3)}
+.tb12{background:var(--green-bg);color:var(--green);border-color:var(--green-bd)}.tb12::after{background:var(--green)}
+.tb21{background:var(--orange-lt);color:var(--orange);border-color:var(--orange-md)}.tb21::after{background:var(--orange)}
+.tb22{background:#FFF0E0;color:#B84000;border-color:#F0A060}.tb22::after{background:#C85000}
+.tbov{background:var(--red-bg);color:var(--red);border-color:var(--red-bd)}.tbov::after{background:var(--red)}
+.tblt{background:var(--purple-bg);color:var(--purple);border-color:var(--purple-bd)}.tblt::after{background:var(--purple)}
+
+/* ── Stats ── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stat{
+  background:var(--bg);border:1px solid var(--rule2);border-radius:10px;
+  padding:14px 8px;text-align:center;position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;cursor:default;
+}
+.stat:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(11,45,110,.1)}
+.stat-bar{position:absolute;bottom:0;left:0;right:0;height:3px}
+.stat-bar-1{background:linear-gradient(90deg,var(--navy3),var(--navy4))}
+.stat-bar-2{background:linear-gradient(90deg,var(--orange),var(--orange2))}
+.stat-bar-3{background:linear-gradient(90deg,var(--green),#2A9B5A)}
+.sv{font-family:var(--grotesk);font-size:24px;font-weight:700;color:var(--navy);line-height:1}
+.sl{font-size:10.5px;color:var(--ink3);margin-top:4px;font-weight:500;letter-spacing:.2px}
+
+/* ── Progress ── */
+.pw{margin-bottom:18px}
+.pl{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);margin-bottom:6px;font-family:var(--grotesk)}
+.pl span:nth-child(2){font-weight:600;color:var(--ink2)}
+.pt{height:10px;background:var(--rule2);border-radius:5px;overflow:hidden;position:relative}
+.pf{height:100%;border-radius:5px;transition:width .7s cubic-bezier(.4,0,.2,1);position:relative}
+.pf::after{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+  animation:shimmer 2s infinite;
+}
+@keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.ms{display:flex;margin-top:5px}
+.m{flex:1;text-align:center;font-family:var(--grotesk);font-size:9.5px;color:var(--ink3);font-weight:600;letter-spacing:.3px}
+.m::before{content:"┊";display:block;font-size:8px;color:var(--rule);margin-bottom:1px}
+
+/* ── Alerts ── */
+.alert{
+  display:flex;gap:10px;padding:12px 14px;
+  border-radius:10px;font-size:13px;line-height:1.6;
+  margin-bottom:10px;border:1px solid;
+  position:relative;overflow:hidden;
+}
+.alert::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:0}
+.alert:last-child{margin-bottom:0}
+.ai{font-size:15px;flex-shrink:0;margin-top:1px}
+.aok{background:var(--green-bg);border-color:var(--green-bd);color:var(--green)}.aok::before{background:var(--green)}
+.awk{background:var(--orange-lt);border-color:var(--orange-md);color:var(--orange)}.awk::before{background:var(--orange)}
+.aer{background:var(--red-bg);border-color:var(--red-bd);color:var(--red)}.aer::before{background:var(--red)}
+.ainf{background:var(--bg);border-color:var(--rule);color:var(--navy2)}.ainf::before{background:var(--navy3)}
+.aext{background:var(--purple-bg);border-color:var(--purple-bd);color:var(--purple)}.aext::before{background:var(--purple)}
+
+.div{border:none;border-top:1px solid var(--rule2);margin:16px 0}
+.btn-back{
+  background:transparent;border:1.5px solid var(--rule);color:var(--ink3);
+  border-radius:8px;padding:9px 18px;font-size:13px;
+  font-family:var(--grotesk);font-weight:500;cursor:pointer;
+  transition:.15s;margin-top:2px;letter-spacing:.2px;
+}
+.btn-back:hover{border-color:var(--navy3);color:var(--navy2);background:var(--bg)}
+
+/* ── Animate ── */
+@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.animate{animation:slideUp .32s cubic-bezier(.4,0,.2,1) both}
+.err-f input,.err-f select{border-color:var(--red)!important;box-shadow:0 0 0 3px rgba(168,28,28,.08)!important;animation:shake .3s ease}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* ── Footer ── */
+.footer{
+  max-width:620px;margin:28px auto 0;padding:18px 16px;
+  border-top:1px solid var(--rule);text-align:center;
+  font-size:11px;color:var(--ink3);line-height:1.8;
+}
+.footer strong{color:var(--ink2);font-weight:600;font-family:var(--grotesk)}
+.footer-version{
+  display:inline-block;font-family:var(--grotesk);font-size:9px;font-weight:600;
+  background:var(--navy);color:rgba(255,255,255,.7);
+  border-radius:3px;padding:1px 6px;letter-spacing:.5px;margin-left:6px;vertical-align:middle;
+}
+
+/* ── Responsive ── */
+@media(max-width:480px){
+  .row2{grid-template-columns:1fr}
+  .stats{gap:7px}.sv{font-size:20px}
+  .hero{padding:28px 16px 24px}
+  .card{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <svg class="seal" viewBox="0 0 34 34" fill="none">
+    <circle cx="17" cy="17" r="14.5" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+    <circle cx="17" cy="17" r="11" stroke="rgba(255,255,255,.3)" stroke-width=".7"/>
+    <line x1="17" y1="9" x2="17" y2="24.5" stroke="#F0A030" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="10.5" y1="14.5" x2="23.5" y2="14.5" stroke="#F0A030" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="10.5" y1="14.5" x2="8.5" y2="19.5" stroke="rgba(255,255,255,.75)" stroke-width="1.1" stroke-linecap="round"/>
+    <line x1="23.5" y1="14.5" x2="25.5" y2="19.5" stroke="rgba(255,255,255,.75)" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M6 20.5 Q8.5 23 11 20.5" stroke="rgba(255,255,255,.75)" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    <path d="M23 20.5 Q25.5 23 28 20.5" stroke="rgba(255,255,255,.75)" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    <rect x="15.8" y="24" width="2.4" height="1.4" rx=".4" fill="#F0A030"/>
+    <line x1="13.5" y1="25.4" x2="20.5" y2="25.4" stroke="#F0A030" stroke-width="1.1" stroke-linecap="round"/>
+    <circle cx="17" cy="7" r="1.2" fill="#F0A030"/>
+  </svg>
+  <div class="tb-text">
+    <div class="tb-sub">Smart Co-op Board Term Verification System</div>
+    <div class="tb-title">ระบบตรวจสอบวาระกรรมการสหกรณ์อัจฉริยะ</div>
+  </div>
+  <div class="tb-badge">SMART</div>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="law-tag">
+    <span class="law-dot"></span>
+    พระราชบัญญัติสหกรณ์ พ.ศ. 2542 และที่แก้ไขเพิ่มเติม
+  </div>
+  <h1>ระบบตรวจสอบวาระ<em>กรรมการสหกรณ์อัจฉริยะ</em></h1>
+  <p class="hero-sub">ตรวจสอบวาระกรรมการตามเงื่อนไขกฎหมาย — แสดงผลทันที แม่นยำ ไม่ต้องสมัครสมาชิก</p>
+</div>
+<div class="strip"></div>
+
+<!-- Body -->
+<div class="body">
+
+  <!-- Steps -->
+  <div class="steps" id="stepBar">
+    <div class="step-item">
+      <div style="text-align:center">
+        <div class="step-dot active" id="s1">1</div>
+        <div class="step-label">กรอกข้อมูล</div>
+      </div>
+      <div class="step-line" id="sl1"></div>
+    </div>
+    <div class="step-item">
+      <div style="text-align:center">
+        <div class="step-dot inactive" id="s2">2</div>
+        <div class="step-label">ประมวลผล</div>
+      </div>
+      <div class="step-line" id="sl2"></div>
+    </div>
+    <div class="step-item" style="flex:initial">
+      <div style="text-align:center">
+        <div class="step-dot inactive" id="s3">3</div>
+        <div class="step-label">ผลลัพธ์</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form card -->
+  <div class="card" id="formCard">
+    <div class="card-hd">
+      <div class="card-hd-icon">📋</div>
+      <div>
+        <div class="card-hd-text">ข้อมูลกรรมการ</div>
+        <div class="card-hd-sub">กรอกข้อมูลให้ครบถ้วนเพื่อความแม่นยำ</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>ชื่อ-สกุล</label>
+      <input type="text" id="f_name" placeholder="เช่น นายสมชาย ใจดี">
+    </div>
+
+    <div class="row2">
+      <div class="field" id="fld_di">
+        <label>วันที่เข้ารับตำแหน่ง <span class="req">*</span></label>
+        <input type="date" id="f_di">
+      </div>
+      <div class="field">
+        <label>วันที่พ้นตำแหน่ง</label>
+        <input type="date" id="f_do">
+        <div class="hint">เว้นว่างถ้ายังดำรงอยู่</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>ประเภทกรรมการ <span class="req">*</span></label>
+      <select id="f_tp" onchange="onType()">
+        <option value="n">กรรมการปกติ</option>
+        <option value="s">ผู้แทน (แทนตำแหน่ง)</option>
+      </select>
+    </div>
+
+    <div id="grp_sub" style="display:none" class="field">
+      <div class="sub-box">
+        <div class="sub-ttl">
+          <span class="sub-ttl-badge">SUB</span>
+          ข้อมูลเพิ่มเติมสำหรับผู้แทน
+        </div>
+        <div class="field">
+          <label>วาระของกรรมการที่ออก <span class="req">*</span></label>
+          <select id="f_ot">
+            <option value="">-- เลือก --</option>
+            <option value="1/1">วาระ 1/1 — ปีที่ 1 ของวาระที่ 1</option>
+            <option value="1/2">วาระ 1/2 — ปีที่ 2 ของวาระที่ 1</option>
+            <option value="2/1">วาระ 2/1 — ปีที่ 1 ของวาระที่ 2</option>
+            <option value="2/2">วาระ 2/2 — ปีที่ 2 ของวาระที่ 2</option>
+          </select>
+          <div class="hint">วาระที่กรรมการคนที่ออกดำรงอยู่ก่อนออก</div>
+        </div>
+        <div class="field">
+          <label>เคยดำรงตำแหน่งมาก่อน? (วันที่เริ่มครั้งแรก)</label>
+          <input type="date" id="f_dif">
+          <div class="hint">กรอกถ้าเคยเป็นกรรมการมาก่อนหน้านี้ เพื่อคำนวณปีสะสม</div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:400;text-transform:none;color:var(--ink);letter-spacing:0;font-family:var(--font)">
+            <input type="checkbox" id="f_rs" style="width:15px;height:15px;accent-color:var(--orange);cursor:pointer">
+            <span>กลับมาแทนตำแหน่งตนเอง <span style="color:var(--ink3);font-size:12px">(วาระต่อเนื่อง)</span></span>
+          </label>
+          <div class="hint" style="padding-left:23px;margin-top:5px">ลาออกแล้วกลับมาสมัครแทนตำแหน่งเดิมของตนเอง</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-go" onclick="doCheck()">
+      ⚡ ตรวจสอบวาระ
+    </button>
+  </div>
+
+  <!-- Result -->
+  <div class="card animate" id="result">
+
+    <div class="res-hd">
+      <div class="res-av" id="r_av">👤</div>
+      <div style="flex:1">
+        <div class="res-name" id="r_name">—</div>
+        <div class="res-meta">
+          <span class="res-pill" id="r_type_pill">—</span>
+          <span id="r_status_pill" class="res-pill">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="r_term" class="tbadge tb11">—</div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="sv" id="r_yrs">—</div>
+        <div class="sl">ปีสะสม</div>
+        <div class="stat-bar stat-bar-1"></div>
+      </div>
+      <div class="stat">
+        <div class="sv" id="r_vara">—</div>
+        <div class="sl">วาระที่</div>
+        <div class="stat-bar stat-bar-2"></div>
+      </div>
+      <div class="stat">
+        <div class="sv" id="r_pct">—</div>
+        <div class="sl">% ของ 4 ปี</div>
+        <div class="stat-bar stat-bar-3"></div>
+      </div>
+    </div>
+
+    <div class="pw">
+      <div class="pl">
+        <span>เริ่มต้น</span>
+        <span id="r_plbl">—</span>
+        <span>ครบ 2 วาระ (4 ปี)</span>
+      </div>
+      <div class="pt"><div class="pf" id="r_pf" style="width:0%"></div></div>
+      <div class="ms">
+        <div class="m">1/1</div><div class="m">1/2</div>
+        <div class="m">2/1</div><div class="m">2/2</div>
+      </div>
+    </div>
+
+    <hr class="div">
+    <div id="r_alerts"></div>
+
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="btn-back" onclick="doReset()" style="flex:1">← ตรวจสอบใหม่</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <strong>ระบบตรวจสอบวาระกรรมการสหกรณ์อัจฉริยะ</strong>
+    <span class="footer-version">v2.0</span><br>
+    อ้างอิง พระราชบัญญัติสหกรณ์ พ.ศ. 2542 และที่แก้ไขเพิ่มเติม<br>
+    Copyright &copy; Mr.Ruangchai Phonput — All rights reserved
+  </div>
+
+</div>
+
+<script>
+'use strict';
+function calcY(s,e){
+  if(!s)return 0;
+  const d1=new Date(s),d2=e?new Date(e):new Date();
+  if(isNaN(d1)||isNaN(d2))return 0;
+  const ms=d2-d1;return ms<0?0:ms/(1000*60*60*24*365.25);
+}
+function fmt(y){return(Math.round(y*10)/10).toFixed(1)}
+
+function setStep(n){
+  [1,2,3].forEach(i=>{
+    const el=document.getElementById('s'+i);
+    if(i<n){el.className='step-dot done';el.textContent='✓'}
+    else if(i===n){el.className='step-dot active';el.textContent=i}
+    else{el.className='step-dot inactive';el.textContent=i}
+  });
+  [1,2].forEach(i=>{
+    const el=document.getElementById('sl'+i);
+    if(el)el.className='step-line'+(i<n?' done':'');
+  });
+}
+
+function onType(){
+  document.getElementById('grp_sub').style.display=
+    document.getElementById('f_tp').value==='s'?'':'none';
+}
+
+function getTerm(y,tp,ot,dif,rs){
+  if(rs){
+    if(y<1)return{l:'วาระ 1/1',c:'tb11',v:1};
+    if(y<2)return{l:'วาระ 1/2',c:'tb12',v:1};
+    if(y<3)return{l:'วาระ 2/1',c:'tb21',v:2};
+    if(y<4)return{l:'วาระ 2/2',c:'tb22',v:2};
+    return{l:'เกิน 2 วาระ',c:'tbov',v:2};
+  }
+  if(tp==='s'&&ot){
+    const y1=ot==='1/1'||ot==='2/1',v1=!dif;
+    if(v1)return y1?{l:'วาระ 1/1',c:'tb11',v:1}:{l:'วาระ 1/2',c:'tb12',v:1};
+    return y1?{l:'วาระ 2/1',c:'tb21',v:2}:{l:'วาระ 2/2',c:'tb22',v:2};
+  }
+  if(y<1)return{l:'วาระ 1/1',c:'tb11',v:1};
+  if(y<2)return{l:'วาระ 1/2',c:'tb12',v:1};
+  if(y<3)return{l:'วาระ 2/1',c:'tb21',v:2};
+  if(y<4)return{l:'วาระ 2/2',c:'tb22',v:2};
+  return{l:'เกิน 2 วาระ',c:'tbov',v:2};
+}
+
+function getAlerts(y,dout,term){
+  const al=[];
+  if(dout){
+    if(y<=2)al.push({c:'ainf',i:'ℹ️',m:`พ้นจากตำแหน่งในวาระที่ 1 (${fmt(y)} ปี) — สามารถสมัครรับเลือกตั้งได้ทันที วาระใหม่จะเริ่มที่ 1/1`});
+    else al.push({c:'awk',i:'⚠️',m:`พ้นจากตำแหน่งในวาระที่ 2 (${fmt(y)} ปี) — ต้องเว้นวรรค 1 ชุดการเลือกตั้งก่อนกลับมาสมัคร`});
+    return al;
+  }
+  if(y>=4)al.push({c:'aer',i:'⛔',m:`ปีสะสมเกิน 4 ปีติดต่อกัน (${fmt(y)} ปี) — ขัดเงื่อนไขตาม พ.ร.บ.สหกรณ์ ต้องเว้นวรรค 1 ชุดการเลือกตั้ง`});
+  else if(y>=3)al.push({c:'awk',i:'⚠️',m:`ใกล้ครบ 4 ปี (สะสม ${fmt(y)} ปี) — เหลืออีก ${fmt(4-y)} ปีจะครบ 2 วาระ ควรเตรียมการเลือกตั้งครั้งหน้า`});
+  else if(y>=2)al.push({c:'awk',i:'⚠️',m:`เข้าสู่วาระที่ 2 แล้ว (สะสม ${fmt(y)} ปี) — ยังดำรงต่อได้อีก ${fmt(4-y)} ปี`});
+  else al.push({c:'aok',i:'✅',m:`ดำรงตำแหน่งได้ตามปกติ (${fmt(y)} ปี) — ยังอยู่ในวาระที่ 1 เหลือ ${fmt(4-y)} ปีจึงจะครบ 2 วาระ`});
+  return al;
+}
+
+function doCheck(){
+  const name=document.getElementById('f_name').value.trim()||'กรรมการ';
+  const di=document.getElementById('f_di').value;
+  const dout=document.getElementById('f_do').value;
+  const tp=document.getElementById('f_tp').value;
+  const ot=document.getElementById('f_ot').value;
+  const dif=document.getElementById('f_dif').value;
+  const rs=document.getElementById('f_rs').checked;
+
+  if(!di){
+    const fld=document.getElementById('fld_di');
+    fld.classList.add('err-f');
+    document.getElementById('f_di').focus();
+    setTimeout(()=>fld.classList.remove('err-f'),2500);
+    return;
+  }
+
+  setStep(2);
+  setTimeout(()=>{
+    setStep(3);
+    showResult(name,di,dout,tp,ot,dif,rs);
+  },400);
+}
+
+function showResult(name,di,dout,tp,ot,dif,rs){
+  const start=(rs||dif)?(dif||di):di;
+  const y=calcY(start,dout);
+  const pct=Math.min(100,(y/4)*100);
+  const term=getTerm(y,tp,ot,dif,rs);
+  const alerts=getAlerts(y,dout,term);
+
+  document.getElementById('r_av').textContent=tp==='s'?'🔄':'🧑‍💼';
+  document.getElementById('r_name').textContent=name;
+  document.getElementById('r_type_pill').textContent=tp==='s'?'ผู้แทน':'กรรมการปกติ';
+  document.getElementById('r_status_pill').textContent=dout?'พ้นตำแหน่งแล้ว':y>=4?'เกินกำหนด':'ดำรงตำแหน่ง';
+
+  const tel=document.getElementById('r_term');
+  tel.className='tbadge '+(dout?'tblt':term.c);
+  tel.textContent=dout?`พ้นจากตำแหน่ง (วาระที่ ${term.v})`:term.l;
+
+  // Animate counters
+  animNum('r_yrs',0,parseFloat(fmt(y)),1,'');
+  animNum('r_vara',0,term.v,0,'');
+  animNum('r_pct',0,Math.round(pct),0,'%');
+
+  document.getElementById('r_plbl').textContent=fmt(y)+' ปี';
+
+  const pf=document.getElementById('r_pf');
+  pf.style.width='0%';
+  pf.style.background=y>=4?'#E03030':y>=2?'var(--orange)':'var(--navy3)';
+  setTimeout(()=>pf.style.width=pct+'%',100);
+
+  document.getElementById('r_alerts').innerHTML=alerts.map(a=>
+    `<div class="alert ${a.c}"><span class="ai">${a.i}</span><span>${a.m}</span></div>`
+  ).join('');
+
+  const res=document.getElementById('result');
+  res.style.display='block';
+  res.classList.remove('animate');
+  void res.offsetWidth;
+  res.classList.add('animate');
+  setTimeout(()=>res.scrollIntoView({behavior:'smooth',block:'start'}),50);
+}
+
+function animNum(id,from,to,dec,suffix){
+  const el=document.getElementById(id);
+  const dur=600,start=performance.now();
+  function step(now){
+    const p=Math.min((now-start)/dur,1);
+    const ease=1-Math.pow(1-p,3);
+    const val=from+(to-from)*ease;
+    el.textContent=val.toFixed(dec)+suffix;
+    if(p<1)requestAnimationFrame(step);
+    else el.textContent=to.toFixed(dec)+suffix;
+  }
+  requestAnimationFrame(step);
+}
+
+function doReset(){
+  document.getElementById('result').style.display='none';
+  ['f_name','f_di','f_do','f_dif'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f_tp').value='n';
+  document.getElementById('f_ot').value='';
+  document.getElementById('f_rs').checked=false;
+  document.getElementById('grp_sub').style.display='none';
+  setStep(1);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
