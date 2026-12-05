@@ -3,679 +3,760 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B2D6E">
+<meta name="description" content="ตรวจสอบวาระกรรมการดำเนินการสหกรณ์ตามพระราชบัญญัติสหกรณ์ พ.ศ. 2542 — กรอกวันที่ แล้วรู้ทันทีว่าอยู่วาระใด ครบวาระเมื่อใด">
 <title>ระบบตรวจสอบวาระกรรมการสหกรณ์อัจฉริยะ</title>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --navy:#0B2D6E;--navy2:#164491;--navy3:#2059B8;--navy4:#3B7FE0;
-  --orange:#E07020;--orange2:#F08030;--orange-lt:#FFF3E8;--orange-md:#FCDCB8;
-  --white:#FFFFFF;--bg:#F0F5FF;
-  --ink:#0B1F40;--ink2:#2D4070;--ink3:#5A72A0;
+  --orange:#E07020;--orange2:#F08030;--orange-ink:#9A4300;--orange-lt:#FFF3E8;--orange-md:#F6CFA6;
+  --white:#FFFFFF;--bg:#F0F5FF;--bg2:#F7FAFF;
+  --ink:#0B1F40;--ink2:#2D4070;--ink3:#4F6590;
   --rule:#C8D8EE;--rule2:#DCE8F8;
-  --green:#1A6B3A;--green-bg:#EAF5EE;--green-bd:#7FCC99;
-  --amber:#7A4A00;--amber-bg:#FFF6E0;--amber-bd:#F0C060;
-  --red:#A81C1C;--red-bg:#FFF0F0;--red-bd:#F09090;
-  --purple:#5B2FA0;--purple-bg:#F5EFFE;--purple-bd:#C4A0F0;
-  --font:'Sarabun',sans-serif;
-  --grotesk:'Space Grotesk',sans-serif;
-  --serif:'Noto Serif Thai',serif;
+  --green:#1A6B3A;--green-bg:#EAF5EE;--green-bd:#9FD6B2;
+  --red:#A81C1C;--red-bg:#FFF0F0;--red-bd:#F2B0B0;
+  --purple:#5B2FA0;--purple-bg:#F5EFFE;--purple-bd:#D2B8F2;
+  --font:'Sarabun',system-ui,sans-serif;
+  --head:'IBM Plex Sans Thai','Sarabun',system-ui,sans-serif;
   --sh:0 1px 3px rgba(11,45,110,.08),0 4px 14px rgba(11,45,110,.06);
-  --sh2:0 8px 32px rgba(11,45,110,.12);
+  --sh2:0 10px 34px rgba(11,45,110,.13);
 }
-body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:100vh;padding:0 0 80px;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums lining-nums;-webkit-font-smoothing:antialiased}
+.ic{width:1.1em;height:1.1em;flex-shrink:0;vertical-align:-.18em}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2.5px solid var(--navy4);outline-offset:2px}
+button{font-family:inherit}
 
 /* ── Topbar ── */
-.topbar{
-  background:var(--navy);
-  padding:10px 20px;
-  display:flex;align-items:center;gap:10px;
-  border-bottom:2px solid var(--orange);
-  position:sticky;top:0;z-index:100;
-  box-shadow:0 2px 12px rgba(11,45,110,.25);
-}
-.seal{width:34px;height:34px;flex-shrink:0;animation:spinIn .6s cubic-bezier(.34,1.56,.64,1) both}
-@keyframes spinIn{from{opacity:0;transform:scale(0) rotate(-180deg)}to{opacity:1;transform:scale(1) rotate(0)}}
-.tb-text{flex:1}
-.tb-sub{font-family:var(--grotesk);font-size:9.5px;font-weight:500;color:rgba(255,255,255,.5);letter-spacing:1.2px;text-transform:uppercase}
-.tb-title{font-family:var(--grotesk);font-size:clamp(10px,2.5vw,13px);font-weight:600;color:#fff;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tb-badge{
-  font-family:var(--grotesk);font-size:9px;font-weight:600;
-  background:var(--orange);color:#fff;
-  border-radius:3px;padding:2px 7px;letter-spacing:.8px;text-transform:uppercase;
-  animation:pulse 2.5s ease-in-out infinite;
-}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+.topbar{background:var(--navy);padding:10px 20px;display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--orange);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(11,45,110,.25)}
+.seal{width:36px;height:36px;flex-shrink:0}
+.tb-text{flex:1;min-width:0}
+.tb-sub{font-size:10.5px;font-weight:500;color:rgba(255,255,255,.72);letter-spacing:.6px}
+.tb-title{font-family:var(--head);font-size:clamp(13px,2.6vw,15px);font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-badge{font-size:10.5px;font-weight:700;background:var(--orange);color:#fff;border-radius:4px;padding:2px 8px;letter-spacing:.6px}
 
 /* ── Hero ── */
-.hero{
-  position:relative;overflow:hidden;
-  background:var(--navy);
-  padding:40px 20px 36px;text-align:center;
-}
-.hero-grid{
-  position:absolute;inset:0;
-  background-image:
-    linear-gradient(rgba(32,89,184,.15) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(32,89,184,.15) 1px,transparent 1px);
-  background-size:32px 32px;
-  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);
-}
-.hero-glow{
-  position:absolute;
-  width:400px;height:200px;
-  background:radial-gradient(ellipse,rgba(224,112,32,.2) 0%,transparent 70%);
-  bottom:-40px;left:50%;transform:translateX(-50%);
-}
-.law-tag{
-  display:inline-flex;align-items:center;gap:6px;
-  background:rgba(255,255,255,.08);
-  border:1px solid rgba(255,255,255,.18);
-  border-radius:20px;padding:4px 14px;
-  font-family:var(--grotesk);font-size:11px;font-weight:500;
-  color:rgba(255,255,255,.8);letter-spacing:.3px;
-  margin-bottom:18px;position:relative;
-  backdrop-filter:blur(4px);
-  animation:fadeDown .5s .1s ease both;
-}
-@keyframes fadeDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.law-dot{width:6px;height:6px;border-radius:50%;background:var(--orange2);animation:pulse 1.5s infinite}
-.hero h1{
-  font-family:var(--grotesk);font-size:clamp(15px,3.8vw,22px);
-  font-weight:700;color:#fff;line-height:1.4;
-  margin-bottom:6px;position:relative;
-  animation:fadeUp .5s .2s ease both;
-}
-.hero h1 em{
-  font-style:normal;color:#FFFFFF;
-}
-.hero-sub{
-  font-size:13px;color:rgba(255,255,255,.6);line-height:1.65;
-  position:relative;animation:fadeUp .5s .3s ease both;
-}
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
-/* ── Orange strip ── */
+.hero{position:relative;overflow:hidden;background:var(--navy);padding:42px 20px 40px;text-align:center}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(59,127,224,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(59,127,224,.16) 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,#000 30%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,#000 30%,transparent 100%)}
+.hero-glow{position:absolute;width:440px;height:220px;background:radial-gradient(ellipse,rgba(224,112,32,.24) 0%,transparent 70%);bottom:-60px;left:50%;transform:translateX(-50%)}
+.law-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 14px;font-size:12.5px;font-weight:500;color:rgba(255,255,255,.88);margin-bottom:16px;position:relative}
+.law-dot{width:7px;height:7px;border-radius:50%;background:var(--orange2)}
+.hero h1{font-family:var(--head);font-size:clamp(21px,4.6vw,30px);font-weight:700;color:#fff;line-height:1.35;margin-bottom:8px;position:relative}
+.hero h1 em{font-style:normal;color:#FFC48C}
+.hero-sub{font-size:14.5px;color:rgba(255,255,255,.78);line-height:1.65;position:relative;max-width:520px;margin:0 auto}
+.hero-feats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px;position:relative}
+.hero-feats span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:rgba(255,255,255,.88);padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.hero-feats .ic{color:#FFB070}
 .strip{height:3px;background:linear-gradient(90deg,var(--navy3),var(--orange2),var(--navy3))}
 
 /* ── Body ── */
-.body{max-width:620px;margin:0 auto;padding:22px 16px 0}
+.body{max-width:660px;margin:0 auto;padding:24px 16px 0}
 
-/* ── Step indicator ── */
-.steps{display:flex;align-items:center;gap:0;margin-bottom:18px}
-.step-item{flex:1;display:flex;align-items:center;gap:0}
-.step-dot{
-  width:28px;height:28px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-family:var(--grotesk);font-size:11px;font-weight:700;
-  flex-shrink:0;transition:.3s;
-}
+/* ── Steps ── */
+.steps{display:flex;align-items:flex-start;margin-bottom:18px}
+.step-item{flex:1;display:flex;align-items:flex-start}
+.step-item:last-child{flex:0 0 auto}
+.step-col{text-align:center;width:64px;flex-shrink:0}
+.step-dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin:0 auto;transition:.3s}
 .step-dot.active{background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(11,45,110,.3)}
 .step-dot.done{background:var(--orange);color:#fff}
-.step-dot.inactive{background:var(--rule2);color:var(--ink3);border:1.5px solid var(--rule)}
-.step-line{flex:1;height:2px;background:var(--rule);margin:0 4px}
+.step-dot.inactive{background:var(--white);color:var(--ink3);border:1.5px solid var(--rule)}
+.step-line{flex:1;height:2px;background:var(--rule);margin:14px -14px 0;transition:.3s}
 .step-line.done{background:var(--orange)}
-.step-label{font-size:10px;color:var(--ink3);margin-top:3px;text-align:center;font-weight:500;white-space:nowrap}
+.step-label{font-size:12px;color:var(--ink3);margin-top:4px;font-weight:500;white-space:nowrap}
 
 /* ── Card ── */
-.card{
-  background:var(--white);border:1px solid var(--rule);border-radius:14px;
-  padding:22px;margin-bottom:14px;box-shadow:var(--sh);
-  transition:box-shadow .2s;
-}
-.card:focus-within{box-shadow:var(--sh2)}
-.card-hd{
-  display:flex;align-items:center;gap:10px;margin-bottom:18px;
-}
-.card-hd-icon{
-  width:32px;height:32px;border-radius:8px;
-  background:linear-gradient(135deg,var(--navy),var(--navy3));
-  display:flex;align-items:center;justify-content:center;font-size:14px;
-  flex-shrink:0;
-}
-.card-hd-text{font-family:var(--grotesk);font-size:13px;font-weight:600;color:var(--ink)}
-.card-hd-sub{font-size:11px;color:var(--ink3);margin-top:1px}
+.card{background:var(--white);border:1px solid var(--rule);border-radius:14px;padding:24px;margin-bottom:14px;box-shadow:var(--sh)}
+.card-hd{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.card-hd-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--navy),var(--navy3));display:grid;place-items:center;color:#fff;flex-shrink:0}
+.card-hd-text{font-family:var(--head);font-size:16.5px;font-weight:600;color:var(--ink)}
+.card-hd-sub{font-size:13px;color:var(--ink3)}
 
 /* ── Form ── */
-.field{margin-bottom:14px}
-.field label{
-  display:block;font-size:12px;font-weight:600;color:var(--ink2);
-  margin-bottom:5px;letter-spacing:.2px;text-transform:uppercase;
-  font-family:var(--grotesk);
-}
-.field input,.field select{
-  width:100%;border:1.5px solid var(--rule);border-radius:9px;
-  padding:10px 13px;font-size:14px;font-family:var(--font);
-  color:var(--ink);background:var(--white);outline:none;
-  transition:border-color .15s,box-shadow .15s,background .15s;
-}
-.field input:hover,.field select:hover{border-color:var(--navy4);background:#FAFCFF}
-.field input:focus,.field select:focus{
-  border-color:var(--navy3);
-  box-shadow:0 0 0 3px rgba(32,89,184,.12);
-  background:var(--white);
-}
-.field input::placeholder{color:#A8B8CC}
-.hint{font-size:11.5px;color:var(--ink3);margin-top:4px;line-height:1.4}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.req{color:var(--orange)}
+.field{margin-bottom:16px}
+.field>label,.field .lbl{display:block;font-size:13.5px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+.field input[type=text],.field select{width:100%;border:1.5px solid var(--rule);border-radius:9px;padding:10px 12px;font-size:15px;font-family:var(--font);color:var(--ink);background:var(--white);outline:none;transition:border-color .15s,box-shadow .15s;min-height:44px}
+.field input[type=text]:hover,.field select:hover{border-color:var(--navy4)}
+.field input[type=text]:focus,.field select:focus{border-color:var(--navy3);box-shadow:0 0 0 3px rgba(32,89,184,.14)}
+.field input::placeholder{color:#8496B4}
+.hint{font-size:12.5px;color:var(--ink3);margin-top:5px;line-height:1.5}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.req{color:var(--red)}
+.thdate{display:flex;gap:6px}
+.thdate select{padding:10px 6px!important}
+.thdate .d{flex:0 0 64px}.thdate .m{flex:1 1 auto;min-width:0}.thdate .y{flex:0 0 86px}
+.thdate.partial select{border-color:var(--orange)}
+.clear-date{border:none;background:none;color:var(--ink3);font-size:12.5px;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:0;margin-left:6px}
+.clear-date:hover{color:var(--navy2)}
+.err-msg{display:none;font-size:13px;color:var(--red);margin-top:6px;font-weight:500}
+.err-f .err-msg{display:block}
+.err-f select,.err-f input{border-color:var(--red)!important;box-shadow:0 0 0 3px rgba(168,28,28,.09)!important}
+.shake{animation:shake .3s ease}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 
-/* ── Sub group ── */
-.sub-box{
-  background:linear-gradient(135deg,#F0F6FF,#EBF2FD);
-  border:1.5px solid var(--rule2);border-radius:10px;
-  padding:14px;margin-top:6px;
-  position:relative;overflow:hidden;
-}
-.sub-box::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,var(--navy3),var(--navy4));
-}
-.sub-ttl{
-  font-family:var(--grotesk);font-size:11.5px;font-weight:600;
-  color:var(--navy2);margin-bottom:12px;
-  display:flex;align-items:center;gap:6px;
-}
-.sub-ttl-badge{
-  background:var(--navy);color:#fff;font-size:9px;font-weight:700;
-  border-radius:3px;padding:1px 6px;letter-spacing:.5px;
-}
+/* segmented type */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--rule);border-radius:10px;padding:11px 13px;cursor:pointer;transition:border-color .15s,background .15s;font-weight:400;margin:0}
+.seg label:hover{border-color:var(--navy4)}
+.seg input{accent-color:var(--navy);width:17px;height:17px;margin-top:3px;flex-shrink:0}
+.seg label:has(input:checked){border-color:var(--navy);background:var(--bg2);box-shadow:inset 0 0 0 1px var(--navy)}
+.seg b{display:block;font-size:14.5px;color:var(--ink)}
+.seg.seg1{grid-template-columns:1fr}
+.seg small{display:block;font-size:12.5px;color:var(--ink3);line-height:1.45}
 
-/* ── Button ── */
-.btn-go{
-  width:100%;
-  background:linear-gradient(135deg,var(--orange) 0%,var(--orange2) 100%);
-  color:#fff;border:none;border-radius:10px;
-  padding:14px;font-size:15px;font-weight:700;
-  font-family:var(--grotesk);cursor:pointer;
-  transition:transform .15s,box-shadow .15s;margin-top:4px;
-  box-shadow:0 4px 14px rgba(224,112,32,.35);
-  position:relative;overflow:hidden;
-  letter-spacing:.3px;
-}
-.btn-go::after{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);
-  pointer-events:none;
-}
-.btn-go:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(224,112,32,.4)}
+.sub-box{background:var(--bg2);border:1.5px solid var(--rule2);border-radius:11px;padding:16px;margin:4px 0 16px}
+.sub-ttl{font-family:var(--head);font-size:14px;font-weight:600;color:var(--navy2);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.sub-ttl-badge{background:var(--navy);color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:1px 7px}
+.sub-box .field:last-child{margin-bottom:0}
+.chk{display:flex;align-items:flex-start;gap:9px;cursor:pointer;font-size:14.5px;color:var(--ink)}
+.chk input{width:17px;height:17px;accent-color:var(--orange);margin-top:3px;flex-shrink:0}
+.adv-toggle{display:inline-flex;align-items:center;gap:6px;border:none;background:none;color:var(--navy2);font-size:14px;font-weight:600;cursor:pointer;padding:6px 0;margin-bottom:6px}
+.adv-toggle .ic{transition:transform .2s}
+.adv-toggle[aria-expanded=true] .ic{transform:rotate(90deg)}
+
+/* ── Buttons ── */
+.btn-go{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--orange) 0%,var(--orange2) 100%);color:#fff;border:none;border-radius:11px;padding:14px;font-size:16.5px;font-weight:700;font-family:var(--head);cursor:pointer;transition:transform .15s,box-shadow .15s;margin-top:6px;box-shadow:0 4px 14px rgba(224,112,32,.35);text-shadow:0 1px 1px rgba(120,50,0,.35);min-height:50px}
+.btn-go:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(224,112,32,.42)}
 .btn-go:active{transform:scale(.99)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--white);border:1.5px solid var(--rule);color:var(--ink2);border-radius:9px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;transition:.15s;min-height:44px}
+.btn:hover{border-color:var(--navy3);color:var(--navy);background:var(--bg2)}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.btn-row .btn{flex:1 1 140px}
 
 /* ── Result ── */
 #result{display:none}
+.res-hd{display:flex;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--rule2);margin-bottom:18px}
+.res-av{width:50px;height:50px;border-radius:13px;background:linear-gradient(135deg,var(--navy),var(--navy3));display:grid;place-items:center;color:#fff;flex-shrink:0;box-shadow:0 4px 10px rgba(11,45,110,.2)}
+.res-name{font-family:var(--head);font-size:19px;font-weight:700;color:var(--ink);word-break:break-word}
+.res-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pill{background:var(--rule2);color:var(--ink2);border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:600}
+.pill.ok{background:var(--green-bg);color:var(--green)}
+.pill.bad{background:var(--red-bg);color:var(--red)}
+.pill.end{background:var(--purple-bg);color:var(--purple)}
 
-.res-hd{
-  display:flex;align-items:center;gap:14px;
-  padding-bottom:16px;border-bottom:1px solid var(--rule2);margin-bottom:18px;
-}
-.res-av{
-  width:48px;height:48px;border-radius:12px;
-  background:linear-gradient(135deg,var(--navy),var(--navy3));
-  display:flex;align-items:center;justify-content:center;
-  font-size:22px;flex-shrink:0;
-  box-shadow:0 4px 10px rgba(11,45,110,.2);
-}
-.res-name{font-family:var(--grotesk);font-size:17px;font-weight:700;color:var(--ink)}
-.res-meta{font-size:12px;color:var(--ink3);margin-top:3px;display:flex;align-items:center;gap:6px}
-.res-pill{
-  background:var(--rule2);color:var(--ink3);
-  border-radius:10px;padding:1px 8px;font-size:10.5px;font-weight:500;
-  font-family:var(--grotesk);
-}
+.tbadge{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:11px;font-family:var(--head);font-size:21px;font-weight:700;border:1.5px solid;margin-bottom:6px}
+.tb11{background:var(--bg);color:var(--navy);border-color:var(--rule)}
+.tb12{background:var(--green-bg);color:var(--green);border-color:var(--green-bd)}
+.tb21{background:var(--orange-lt);color:var(--orange-ink);border-color:var(--orange-md)}
+.tb22{background:#FFEBD9;color:#8A3600;border-color:#EFAE77}
+.tbov{background:var(--red-bg);color:var(--red);border-color:var(--red-bd)}
+.tblt{background:var(--purple-bg);color:var(--purple);border-color:var(--purple-bd)}
+.term-def{font-size:13px;color:var(--ink3);margin-bottom:18px}
 
-/* ── Term badge ── */
-.tbadge{
-  display:inline-flex;align-items:center;gap:10px;
-  padding:11px 20px;border-radius:10px;
-  font-family:var(--grotesk);font-size:19px;font-weight:700;
-  border:1.5px solid;margin-bottom:20px;
-  position:relative;overflow:hidden;
-}
-.tbadge::after{
-  content:'';position:absolute;top:0;right:0;bottom:0;width:4px;border-radius:0 8px 8px 0;
-}
-.tb11{background:var(--bg);color:var(--navy);border-color:var(--rule)}.tb11::after{background:var(--navy3)}
-.tb12{background:var(--green-bg);color:var(--green);border-color:var(--green-bd)}.tb12::after{background:var(--green)}
-.tb21{background:var(--orange-lt);color:var(--orange);border-color:var(--orange-md)}.tb21::after{background:var(--orange)}
-.tb22{background:#FFF0E0;color:#B84000;border-color:#F0A060}.tb22::after{background:#C85000}
-.tbov{background:var(--red-bg);color:var(--red);border-color:var(--red-bd)}.tbov::after{background:var(--red)}
-.tblt{background:var(--purple-bg);color:var(--purple);border-color:var(--purple-bd)}.tblt::after{background:var(--purple)}
-
-/* ── Stats ── */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
-.stat{
-  background:var(--bg);border:1px solid var(--rule2);border-radius:10px;
-  padding:14px 8px;text-align:center;position:relative;overflow:hidden;
-  transition:transform .2s,box-shadow .2s;cursor:default;
-}
-.stat:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(11,45,110,.1)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.stat{background:var(--bg2);border:1px solid var(--rule2);border-radius:11px;padding:14px 8px 15px;text-align:center;position:relative;overflow:hidden}
 .stat-bar{position:absolute;bottom:0;left:0;right:0;height:3px}
-.stat-bar-1{background:linear-gradient(90deg,var(--navy3),var(--navy4))}
-.stat-bar-2{background:linear-gradient(90deg,var(--orange),var(--orange2))}
-.stat-bar-3{background:linear-gradient(90deg,var(--green),#2A9B5A)}
-.sv{font-family:var(--grotesk);font-size:24px;font-weight:700;color:var(--navy);line-height:1}
-.sl{font-size:10.5px;color:var(--ink3);margin-top:4px;font-weight:500;letter-spacing:.2px}
+.stat-bar-1{background:var(--navy3)}.stat-bar-2{background:var(--orange)}.stat-bar-3{background:var(--green)}
+.sv{font-family:var(--head);font-size:26px;font-weight:700;color:var(--navy);line-height:1.1}
+.sl{font-size:12.5px;color:var(--ink3);margin-top:4px;font-weight:500}
 
-/* ── Progress ── */
-.pw{margin-bottom:18px}
-.pl{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);margin-bottom:6px;font-family:var(--grotesk)}
-.pl span:nth-child(2){font-weight:600;color:var(--ink2)}
-.pt{height:10px;background:var(--rule2);border-radius:5px;overflow:hidden;position:relative}
-.pf{height:100%;border-radius:5px;transition:width .7s cubic-bezier(.4,0,.2,1);position:relative}
-.pf::after{
-  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
-  animation:shimmer 2s infinite;
-}
-@keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.pw{margin-bottom:20px}
+.pl{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink3);margin-bottom:6px}
+.pl span:nth-child(2){font-weight:700;color:var(--ink2)}
+.pt{height:12px;background:var(--rule2);border-radius:6px;overflow:hidden;position:relative}
+.pt::before,.pt::after,.pt i{content:'';position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.9);z-index:2}
+.pt::before{left:25%}.pt i{left:50%}.pt::after{left:75%}
+.pf{height:100%;border-radius:6px;transition:width .7s cubic-bezier(.4,0,.2,1)}
 .ms{display:flex;margin-top:5px}
-.m{flex:1;text-align:center;font-family:var(--grotesk);font-size:9.5px;color:var(--ink3);font-weight:600;letter-spacing:.3px}
-.m::before{content:"┊";display:block;font-size:8px;color:var(--rule);margin-bottom:1px}
+.ms div{flex:1;text-align:center;font-size:12px;color:var(--ink3);font-weight:600}
 
-/* ── Alerts ── */
-.alert{
-  display:flex;gap:10px;padding:12px 14px;
-  border-radius:10px;font-size:13px;line-height:1.6;
-  margin-bottom:10px;border:1px solid;
-  position:relative;overflow:hidden;
-}
-.alert::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:0}
+.tl{list-style:none;margin:0 0 20px;border:1px solid var(--rule2);border-radius:11px;overflow:hidden}
+.tl li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--rule2);font-size:14px}
+.tl li:last-child{border-bottom:none}
+.tl li span:first-child{display:flex;align-items:center;gap:9px;color:var(--ink2)}
+.tl li b{font-weight:600;color:var(--ink);text-align:right}
+.tl .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;background:var(--rule)}
+.tl .past .dot{background:var(--navy3)}
+.tl .now{background:var(--orange-lt)}
+.tl .now .dot{background:var(--orange);box-shadow:0 0 0 3px rgba(224,112,32,.2)}
+.tl-ttl{font-family:var(--head);font-size:14.5px;font-weight:600;color:var(--ink2);margin-bottom:8px}
+
+.alert{display:flex;gap:10px;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.6;margin-bottom:10px;border:1px solid}
 .alert:last-child{margin-bottom:0}
-.ai{font-size:15px;flex-shrink:0;margin-top:1px}
-.aok{background:var(--green-bg);border-color:var(--green-bd);color:var(--green)}.aok::before{background:var(--green)}
-.awk{background:var(--orange-lt);border-color:var(--orange-md);color:var(--orange)}.awk::before{background:var(--orange)}
-.aer{background:var(--red-bg);border-color:var(--red-bd);color:var(--red)}.aer::before{background:var(--red)}
-.ainf{background:var(--bg);border-color:var(--rule);color:var(--navy2)}.ainf::before{background:var(--navy3)}
-.aext{background:var(--purple-bg);border-color:var(--purple-bd);color:var(--purple)}.aext::before{background:var(--purple)}
+.alert .ic{width:19px;height:19px;margin-top:2px}
+.aok{background:var(--green-bg);border-color:var(--green-bd);color:var(--green)}
+.awk{background:var(--orange-lt);border-color:var(--orange-md);color:var(--orange-ink)}
+.aer{background:var(--red-bg);border-color:var(--red-bd);color:var(--red)}
+.ainf{background:var(--bg);border-color:var(--rule);color:var(--navy2)}
+.aext{background:var(--purple-bg);border-color:var(--purple-bd);color:var(--purple)}
+.div{border:none;border-top:1px solid var(--rule2);margin:18px 0}
 
-.div{border:none;border-top:1px solid var(--rule2);margin:16px 0}
-.btn-back{
-  background:transparent;border:1.5px solid var(--rule);color:var(--ink3);
-  border-radius:8px;padding:9px 18px;font-size:13px;
-  font-family:var(--grotesk);font-weight:500;cursor:pointer;
-  transition:.15s;margin-top:2px;letter-spacing:.2px;
-}
-.btn-back:hover{border-color:var(--navy3);color:var(--navy2);background:var(--bg)}
+/* rules card */
+details.rules{background:var(--white);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--sh);margin-bottom:14px}
+details.rules summary{cursor:pointer;list-style:none;padding:16px 20px;display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:600;font-size:15px;color:var(--ink)}
+details.rules summary::-webkit-details-marker{display:none}
+details.rules summary .ic:last-child{margin-left:auto;transition:transform .2s;color:var(--ink3)}
+details.rules[open] summary .ic:last-child{transform:rotate(90deg)}
+.rules-body{padding:0 20px 18px;font-size:14px;color:var(--ink2)}
+.rules-body ul{padding-left:20px}
+.rules-body li{margin:5px 0}
+.rules-body code{background:var(--bg);border:1px solid var(--rule2);border-radius:4px;padding:0 6px;font-family:inherit;font-weight:700;color:var(--navy)}
 
-/* ── Animate ── */
-@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .animate{animation:slideUp .32s cubic-bezier(.4,0,.2,1) both}
-.err-f input,.err-f select{border-color:var(--red)!important;box-shadow:0 0 0 3px rgba(168,28,28,.08)!important;animation:shake .3s ease}
-@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ── Footer ── */
-.footer{
-  max-width:620px;margin:28px auto 0;padding:18px 16px;
-  border-top:1px solid var(--rule);text-align:center;
-  font-size:11px;color:var(--ink3);line-height:1.8;
-}
-.footer strong{color:var(--ink2);font-weight:600;font-family:var(--grotesk)}
-.footer-version{
-  display:inline-block;font-family:var(--grotesk);font-size:9px;font-weight:600;
-  background:var(--navy);color:rgba(255,255,255,.7);
-  border-radius:3px;padding:1px 6px;letter-spacing:.5px;margin-left:6px;vertical-align:middle;
-}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:200;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* ── Responsive ── */
-@media(max-width:480px){
-  .row2{grid-template-columns:1fr}
-  .stats{gap:7px}.sv{font-size:20px}
-  .hero{padding:28px 16px 24px}
+.footer{max-width:660px;margin:28px auto 0;padding:18px 16px 40px;border-top:1px solid var(--rule);text-align:center;font-size:12.5px;color:var(--ink3);line-height:1.8}
+.footer strong{color:var(--ink2);font-weight:600}
+.footer-version{display:inline-block;font-size:11px;font-weight:700;background:var(--navy);color:#fff;border-radius:4px;padding:0 7px;margin-left:6px;vertical-align:1px}
+
+@media(max-width:520px){
+  .row2,.seg{grid-template-columns:1fr}
+  .stats{gap:7px}.sv{font-size:21px}.sl{font-size:11.5px}
+  .hero{padding:30px 16px 28px}
   .card{padding:18px 16px}
+  .tb-sub{display:none}
+  .tl li{flex-direction:column;align-items:flex-start;gap:2px}
+  .tl li b{text-align:left;padding-left:18px}
 }
+@media print{
+  .topbar,.hero,.strip,.steps,#formCard,.btn-row,details.rules,.toast{display:none!important}
+  body{background:#fff}
+  .card{box-shadow:none;border-color:#999}
+  #result{display:block!important}
+  .print-head{display:block!important}
+}
+.print-head{display:none;margin-bottom:12px;font-size:13px;color:#333}
 </style>
 </head>
 <body>
 
-<!-- Topbar -->
 <div class="topbar">
-  <svg class="seal" viewBox="0 0 34 34" fill="none">
-    <circle cx="17" cy="17" r="14.5" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
-    <circle cx="17" cy="17" r="11" stroke="rgba(255,255,255,.3)" stroke-width=".7"/>
+  <svg class="seal" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+    <circle cx="17" cy="17" r="14.5" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+    <circle cx="17" cy="17" r="11" stroke="rgba(255,255,255,.35)" stroke-width=".7"/>
     <line x1="17" y1="9" x2="17" y2="24.5" stroke="#F0A030" stroke-width="1.6" stroke-linecap="round"/>
     <line x1="10.5" y1="14.5" x2="23.5" y2="14.5" stroke="#F0A030" stroke-width="1.6" stroke-linecap="round"/>
-    <line x1="10.5" y1="14.5" x2="8.5" y2="19.5" stroke="rgba(255,255,255,.75)" stroke-width="1.1" stroke-linecap="round"/>
-    <line x1="23.5" y1="14.5" x2="25.5" y2="19.5" stroke="rgba(255,255,255,.75)" stroke-width="1.1" stroke-linecap="round"/>
-    <path d="M6 20.5 Q8.5 23 11 20.5" stroke="rgba(255,255,255,.75)" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-    <path d="M23 20.5 Q25.5 23 28 20.5" stroke="rgba(255,255,255,.75)" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-    <rect x="15.8" y="24" width="2.4" height="1.4" rx=".4" fill="#F0A030"/>
+    <line x1="10.5" y1="14.5" x2="8.5" y2="19.5" stroke="rgba(255,255,255,.8)" stroke-width="1.1" stroke-linecap="round"/>
+    <line x1="23.5" y1="14.5" x2="25.5" y2="19.5" stroke="rgba(255,255,255,.8)" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M6 20.5 Q8.5 23 11 20.5" stroke="rgba(255,255,255,.8)" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M23 20.5 Q25.5 23 28 20.5" stroke="rgba(255,255,255,.8)" stroke-width="1.1" stroke-linecap="round"/>
     <line x1="13.5" y1="25.4" x2="20.5" y2="25.4" stroke="#F0A030" stroke-width="1.1" stroke-linecap="round"/>
     <circle cx="17" cy="7" r="1.2" fill="#F0A030"/>
   </svg>
   <div class="tb-text">
-    <div class="tb-sub">Smart Co-op Board Term Verification System</div>
+    <div class="tb-sub">SMART CO-OP BOARD TERM VERIFICATION</div>
     <div class="tb-title">ระบบตรวจสอบวาระกรรมการสหกรณ์อัจฉริยะ</div>
   </div>
   <div class="tb-badge">SMART</div>
 </div>
 
-<!-- Hero -->
-<div class="hero">
-  <div class="hero-grid"></div>
-  <div class="hero-glow"></div>
-  <div class="law-tag">
-    <span class="law-dot"></span>
-    พระราชบัญญัติสหกรณ์ พ.ศ. 2542 และที่แก้ไขเพิ่มเติม
+<header class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="law-tag"><span class="law-dot" aria-hidden="true"></span>พระราชบัญญัติสหกรณ์ พ.ศ. 2542 และที่แก้ไขเพิ่มเติม</div>
+  <h1>ตรวจสอบวาระ<em>กรรมการดำเนินการสหกรณ์</em></h1>
+  <p class="hero-sub">กรอกวันที่เข้ารับตำแหน่ง แล้วรู้ทันทีว่าอยู่วาระใด ครบวาระเมื่อใด และต้องเว้นวรรคหรือไม่ — ใช้ได้ทันที ไม่ต้องสมัครสมาชิก</p>
+  <div class="hero-feats" aria-hidden="true">
+    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>วันที่แบบ พ.ศ.</span>
+    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 2.1l4 4-4 4"/><path d="M3 12.2v-2a4 4 0 0 1 4-4h14M7 21.9l-4-4 4-4"/><path d="M21 11.8v2a4 4 0 0 1-4 4H3"/></svg>รองรับผู้แทน</span>
+    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>ใช้บนมือถือได้</span>
+    <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ข้อมูลไม่ถูกส่งออกจากเครื่อง</span>
   </div>
-  <h1>ระบบตรวจสอบวาระ<em>กรรมการสหกรณ์อัจฉริยะ</em></h1>
-  <p class="hero-sub">ตรวจสอบวาระกรรมการตามเงื่อนไขกฎหมาย — แสดงผลทันที แม่นยำ ไม่ต้องสมัครสมาชิก</p>
-</div>
+</header>
 <div class="strip"></div>
 
-<!-- Body -->
-<div class="body">
+<main class="body">
 
-  <!-- Steps -->
-  <div class="steps" id="stepBar">
-    <div class="step-item">
-      <div style="text-align:center">
-        <div class="step-dot active" id="s1">1</div>
-        <div class="step-label">กรอกข้อมูล</div>
-      </div>
-      <div class="step-line" id="sl1"></div>
-    </div>
-    <div class="step-item">
-      <div style="text-align:center">
-        <div class="step-dot inactive" id="s2">2</div>
-        <div class="step-label">ประมวลผล</div>
-      </div>
-      <div class="step-line" id="sl2"></div>
-    </div>
-    <div class="step-item" style="flex:initial">
-      <div style="text-align:center">
-        <div class="step-dot inactive" id="s3">3</div>
-        <div class="step-label">ผลลัพธ์</div>
-      </div>
-    </div>
+  <div class="steps" aria-hidden="true">
+    <div class="step-item"><div class="step-col"><div class="step-dot active" id="s1">1</div><div class="step-label">กรอกข้อมูล</div></div><div class="step-line" id="sl1"></div></div>
+    <div class="step-item"><div class="step-col"><div class="step-dot inactive" id="s2">2</div><div class="step-label">ประมวลผล</div></div><div class="step-line" id="sl2"></div></div>
+    <div class="step-item"><div class="step-col"><div class="step-dot inactive" id="s3">3</div><div class="step-label">ผลลัพธ์</div></div></div>
   </div>
 
-  <!-- Form card -->
-  <div class="card" id="formCard">
+  <form class="card" id="formCard" novalidate onsubmit="doCheck();return false;">
     <div class="card-hd">
-      <div class="card-hd-icon">📋</div>
-      <div>
-        <div class="card-hd-text">ข้อมูลกรรมการ</div>
-        <div class="card-hd-sub">กรอกข้อมูลให้ครบถ้วนเพื่อความแม่นยำ</div>
-      </div>
+      <div class="card-hd-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4"/></svg></div>
+      <div><div class="card-hd-text">ข้อมูลกรรมการ</div><div class="card-hd-sub">ช่องที่มี <span class="req">*</span> ต้องกรอก</div></div>
     </div>
 
     <div class="field">
-      <label>ชื่อ-สกุล</label>
-      <input type="text" id="f_name" placeholder="เช่น นายสมชาย ใจดี">
+      <label for="f_name">ชื่อ-สกุล</label>
+      <input type="text" id="f_name" placeholder="เช่น นายสมชาย ใจดี" autocomplete="off" maxlength="120">
     </div>
 
     <div class="row2">
       <div class="field" id="fld_di">
-        <label>วันที่เข้ารับตำแหน่ง <span class="req">*</span></label>
-        <input type="date" id="f_di">
+        <span class="lbl" id="lbl_di">วันที่เข้ารับตำแหน่ง <span class="req">*</span></span>
+        <div class="thdate" data-target="f_di" data-labelledby="lbl_di"></div>
+        <input type="hidden" id="f_di">
+        <div class="err-msg" id="err_di"></div>
       </div>
-      <div class="field">
-        <label>วันที่พ้นตำแหน่ง</label>
-        <input type="date" id="f_do">
-        <div class="hint">เว้นว่างถ้ายังดำรงอยู่</div>
+      <div class="field" id="fld_do">
+        <span class="lbl" id="lbl_do">วันที่พ้นตำแหน่ง</span>
+        <div class="thdate" data-target="f_do" data-labelledby="lbl_do"></div>
+        <input type="hidden" id="f_do">
+        <div class="hint">เว้นว่างถ้ายังดำรงตำแหน่งอยู่</div>
+        <div class="err-msg" id="err_do"></div>
       </div>
     </div>
 
     <div class="field">
-      <label>ประเภทกรรมการ <span class="req">*</span></label>
-      <select id="f_tp" onchange="onType()">
-        <option value="n">กรรมการปกติ</option>
-        <option value="s">ผู้แทน (แทนตำแหน่ง)</option>
-      </select>
-    </div>
-
-    <div id="grp_sub" style="display:none" class="field">
-      <div class="sub-box">
-        <div class="sub-ttl">
-          <span class="sub-ttl-badge">SUB</span>
-          ข้อมูลเพิ่มเติมสำหรับผู้แทน
-        </div>
-        <div class="field">
-          <label>วาระของกรรมการที่ออก <span class="req">*</span></label>
-          <select id="f_ot">
-            <option value="">-- เลือก --</option>
-            <option value="1/1">วาระ 1/1 — ปีที่ 1 ของวาระที่ 1</option>
-            <option value="1/2">วาระ 1/2 — ปีที่ 2 ของวาระที่ 1</option>
-            <option value="2/1">วาระ 2/1 — ปีที่ 1 ของวาระที่ 2</option>
-            <option value="2/2">วาระ 2/2 — ปีที่ 2 ของวาระที่ 2</option>
-          </select>
-          <div class="hint">วาระที่กรรมการคนที่ออกดำรงอยู่ก่อนออก</div>
-        </div>
-        <div class="field">
-          <label>เคยดำรงตำแหน่งมาก่อน? (วันที่เริ่มครั้งแรก)</label>
-          <input type="date" id="f_dif">
-          <div class="hint">กรอกถ้าเคยเป็นกรรมการมาก่อนหน้านี้ เพื่อคำนวณปีสะสม</div>
-        </div>
-        <div class="field" style="margin-bottom:0">
-          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:400;text-transform:none;color:var(--ink);letter-spacing:0;font-family:var(--font)">
-            <input type="checkbox" id="f_rs" style="width:15px;height:15px;accent-color:var(--orange);cursor:pointer">
-            <span>กลับมาแทนตำแหน่งตนเอง <span style="color:var(--ink3);font-size:12px">(วาระต่อเนื่อง)</span></span>
-          </label>
-          <div class="hint" style="padding-left:23px;margin-top:5px">ลาออกแล้วกลับมาสมัครแทนตำแหน่งเดิมของตนเอง</div>
-        </div>
+      <span class="lbl" id="lbl_tp">ประเภทกรรมการ <span class="req">*</span></span>
+      <div class="seg" role="radiogroup" aria-labelledby="lbl_tp">
+        <label><input type="radio" name="f_tp" value="n" checked onchange="onType()"><span><b>กรรมการปกติ</b><small>ได้รับเลือกตั้งจากที่ประชุมใหญ่ตามวาระ</small></span></label>
+        <label><input type="radio" name="f_tp" value="s" onchange="onType()"><span><b>ผู้แทน (แทนตำแหน่งที่ว่าง)</b><small>อยู่ในตำแหน่งเท่าวาระที่เหลือของผู้ที่ตนแทน</small></span></label>
       </div>
     </div>
 
-    <button class="btn-go" onclick="doCheck()">
-      ⚡ ตรวจสอบวาระ
+    <div id="grp_sub" class="sub-box" hidden>
+      <div class="sub-ttl"><span class="sub-ttl-badge">ผู้แทน</span>ข้อมูลของตำแหน่งที่รับช่วง</div>
+      <div class="field" id="fld_ot">
+        <label for="f_ot">วาระของกรรมการที่ออก ขณะพ้นตำแหน่ง <span class="req">*</span></label>
+        <select id="f_ot">
+          <option value="">— เลือก —</option>
+          <option value="1/1">วาระ 1/1 — ปีที่ 1 ของวาระที่ 1</option>
+          <option value="1/2">วาระ 1/2 — ปีที่ 2 ของวาระที่ 1</option>
+          <option value="2/1">วาระ 2/1 — ปีที่ 1 ของวาระที่ 2</option>
+          <option value="2/2">วาระ 2/2 — ปีที่ 2 ของวาระที่ 2</option>
+        </select>
+        <div class="err-msg">กรุณาเลือกวาระของกรรมการที่ออก</div>
+      </div>
+      <div class="field" id="fld_od">
+        <span class="lbl" id="lbl_od">วันครบวาระของกรรมการที่ออก (ถ้าทราบ)</span>
+        <div class="thdate" data-target="f_od" data-labelledby="lbl_od"></div>
+        <input type="hidden" id="f_od">
+        <div class="hint">ผู้แทนอยู่ในตำแหน่งได้ถึงวันนี้ ระบบจะบอกได้แม่นยำขึ้น</div>
+        <div class="err-msg" id="err_od"></div>
+      </div>
+      <div class="field">
+        <label class="chk"><input type="checkbox" id="f_prev"><span>ผู้แทนเคยเป็นกรรมการติดต่อกันมาแล้ว 1 วาระ ก่อนเข้ารับตำแหน่งนี้<br><span class="hint" style="display:block;margin-top:0">วาระที่รับช่วงจะนับเป็น <b>วาระที่ 2</b> ของผู้แทน</span></span></label>
+      </div>
+    </div>
+
+    <button type="button" class="adv-toggle" id="advBtn" aria-expanded="false" aria-controls="grp_adv" onclick="toggleAdv()">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      กรณีพิเศษ: จับสลากออก / กลับมาดำรงตำแหน่งต่อเนื่อง (ไม่บังคับ)
     </button>
-  </div>
-
-  <!-- Result -->
-  <div class="card animate" id="result">
-
-    <div class="res-hd">
-      <div class="res-av" id="r_av">👤</div>
-      <div style="flex:1">
-        <div class="res-name" id="r_name">—</div>
-        <div class="res-meta">
-          <span class="res-pill" id="r_type_pill">—</span>
-          <span id="r_status_pill" class="res-pill">—</span>
+    <div id="grp_adv" class="sub-box" hidden>
+      <div class="field">
+        <span class="lbl" id="lbl_sp">เลือกกรณีที่ตรงกับกรรมการคนนี้</span>
+        <div class="seg seg1" role="radiogroup" aria-labelledby="lbl_sp">
+          <label><input type="radio" name="f_sp" value="" checked onchange="onSp()"><span><b>ไม่มีกรณีพิเศษ</b></span></label>
+          <label><input type="radio" name="f_sp" value="lot" onchange="onSp()"><span><b>จับสลากออกครึ่งหนึ่ง แล้วได้รับเลือกตั้งใหม่</b><small>สหกรณ์ตั้งใหม่ — เมื่อครบปีแรกกรรมการจับสลากออกกึ่งหนึ่ง และได้รับเลือกกลับเข้ามาในการเลือกตั้งครั้งนั้น</small></span></label>
+          <label><input type="radio" name="f_sp" value="rs" onchange="onSp()"><span><b>กลับมาแทนตำแหน่งของตนเอง</b><small>นับปีต่อเนื่องจากวันที่เริ่มดำรงตำแหน่งครั้งแรก</small></span></label>
         </div>
+      </div>
+      <div class="field" id="fld_re" hidden>
+        <span class="lbl" id="lbl_re">วันที่จับสลากออกและได้รับเลือกตั้งใหม่ <span class="req">*</span></span>
+        <div class="thdate" data-target="f_re" data-labelledby="lbl_re"></div>
+        <input type="hidden" id="f_re">
+        <div class="hint">ระบบนับวาระแรกสิ้นสุดวันนี้ (สั้นกว่า 2 ปีเพราะจับสลากออก) และเริ่ม<b>วาระที่ 2</b> ตั้งแต่วันนี้ อยู่ได้อีก 2 ปี</div>
+        <div class="err-msg" id="err_re"></div>
+      </div>
+      <div class="field" id="fld_dif" hidden>
+        <span class="lbl" id="lbl_dif">วันที่เริ่มดำรงตำแหน่งครั้งแรก (ช่วงที่ต่อเนื่อง)</span>
+        <div class="thdate" data-target="f_dif" data-labelledby="lbl_dif"></div>
+        <input type="hidden" id="f_dif">
+        <div class="err-msg" id="err_dif"></div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-go">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      ตรวจสอบวาระ
+    </button>
+  </form>
+
+  <section class="card" id="result" aria-live="polite" tabindex="-1">
+    <div class="print-head" id="printHead"></div>
+    <div class="res-hd">
+      <div class="res-av" id="r_av" aria-hidden="true"></div>
+      <div style="flex:1;min-width:0">
+        <h2 class="res-name" id="r_name">—</h2>
+        <div class="res-meta"><span class="pill" id="r_type_pill">—</span><span class="pill" id="r_status_pill">—</span></div>
       </div>
     </div>
 
     <div id="r_term" class="tbadge tb11">—</div>
+    <div class="term-def" id="r_termdef"></div>
 
     <div class="stats">
-      <div class="stat">
-        <div class="sv" id="r_yrs">—</div>
-        <div class="sl">ปีสะสม</div>
-        <div class="stat-bar stat-bar-1"></div>
-      </div>
-      <div class="stat">
-        <div class="sv" id="r_vara">—</div>
-        <div class="sl">วาระที่</div>
-        <div class="stat-bar stat-bar-2"></div>
-      </div>
-      <div class="stat">
-        <div class="sv" id="r_pct">—</div>
-        <div class="sl">% ของ 4 ปี</div>
-        <div class="stat-bar stat-bar-3"></div>
-      </div>
+      <div class="stat"><div class="sv" id="r_yrs">—</div><div class="sl" id="r_yrs_lbl">ปีสะสม</div><div class="stat-bar stat-bar-1"></div></div>
+      <div class="stat"><div class="sv" id="r_vara">—</div><div class="sl">วาระที่</div><div class="stat-bar stat-bar-2"></div></div>
+      <div class="stat"><div class="sv" id="r_pct">—</div><div class="sl">ของ 2 วาระ (4 ปี)</div><div class="stat-bar stat-bar-3"></div></div>
     </div>
 
     <div class="pw">
-      <div class="pl">
-        <span>เริ่มต้น</span>
-        <span id="r_plbl">—</span>
-        <span>ครบ 2 วาระ (4 ปี)</span>
-      </div>
-      <div class="pt"><div class="pf" id="r_pf" style="width:0%"></div></div>
-      <div class="ms">
-        <div class="m">1/1</div><div class="m">1/2</div>
-        <div class="m">2/1</div><div class="m">2/2</div>
-      </div>
+      <div class="pl"><span>เริ่มต้น</span><span id="r_plbl">—</span><span>ครบ 2 วาระ</span></div>
+      <div class="pt" role="progressbar" aria-label="ความคืบหน้าของ 2 วาระ" aria-valuemin="0" aria-valuemax="100" id="r_pt"><i></i><div class="pf" id="r_pf" style="width:0%"></div></div>
+      <div class="ms" aria-hidden="true"><div>1/1</div><div>1/2</div><div>2/1</div><div>2/2</div></div>
     </div>
+
+    <div class="tl-ttl">กำหนดเวลาที่สำคัญ</div>
+    <ul class="tl" id="r_tl"></ul>
 
     <hr class="div">
     <div id="r_alerts"></div>
 
-    <div style="display:flex;gap:10px;margin-top:14px">
-      <button class="btn-back" onclick="doReset()" style="flex:1">← ตรวจสอบใหม่</button>
+    <div class="btn-row">
+      <button type="button" class="btn" onclick="doReset()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>ตรวจสอบคนใหม่</button>
+      <button type="button" class="btn" onclick="editAgain()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>แก้ไขข้อมูล</button>
+      <button type="button" class="btn" onclick="copyResult()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>คัดลอกผล</button>
+      <button type="button" class="btn" onclick="window.print()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>พิมพ์ / PDF</button>
     </div>
-  </div>
+  </section>
 
-  <!-- Footer -->
-  <div class="footer">
-    <strong>ระบบตรวจสอบวาระกรรมการสหกรณ์อัจฉริยะ</strong>
-    <span class="footer-version">v2.0</span><br>
-    อ้างอิง พระราชบัญญัติสหกรณ์ พ.ศ. 2542 และที่แก้ไขเพิ่มเติม<br>
-    Copyright &copy; Mr.Ruangchai Phonput — All rights reserved
-  </div>
+  <details class="rules">
+    <summary>
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="var(--navy3)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg>
+      หลักเกณฑ์ที่ระบบใช้คำนวณ
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </summary>
+    <div class="rules-body">
+      <ul>
+        <li>กรรมการดำเนินการอยู่ในตำแหน่ง<b>วาระละ 2 ปี</b> และดำรงตำแหน่ง<b>ติดต่อกันได้ไม่เกิน 2 วาระ (4 ปี)</b></li>
+        <li><code>1/1</code> ปีที่ 1 ของวาระที่ 1 · <code>1/2</code> ปีที่ 2 ของวาระที่ 1 · <code>2/1</code> ปีที่ 1 ของวาระที่ 2 · <code>2/2</code> ปีที่ 2 ของวาระที่ 2</li>
+        <li>ครบ 2 วาระติดต่อกันแล้ว ต้องเว้นวรรคก่อนสมัครใหม่ ระยะเว้นวรรคให้เป็นไปตาม<b>ข้อบังคับของสหกรณ์</b></li>
+        <li><b>ผู้แทน</b> อยู่ในตำแหน่งเท่าวาระที่เหลือของผู้ที่ตนแทน ไม่เริ่มนับวาระใหม่</li>
+        <li><b>สหกรณ์ตั้งใหม่:</b> เมื่อครบปีแรกกรรมการจับสลากออกกึ่งหนึ่ง ผู้ที่จับสลากออกแล้วได้รับเลือกตั้งใหม่ นับเป็น<b>วาระที่ 2</b> ตั้งแต่วันได้รับเลือก (วาระแรกจึงสั้นกว่า 2 ปี) ส่วนผู้ที่จับสลากออกแล้วไม่ได้กลับเข้ามา ให้บันทึกเป็นพ้นตำแหน่งในวาระที่ 1</li>
+        <li>ปีคำนวณจากจำนวนวันจริง (365.25 วันต่อปี) — วันครบวาระจริงอาจต่างไปตามวันประชุมใหญ่ ผลนี้ใช้ประกอบการพิจารณา ไม่ใช่คำวินิจฉัยทางกฎหมาย</li>
+      </ul>
+    </div>
+  </details>
+</main>
 
-</div>
+<footer class="footer">
+  <strong>ระบบตรวจสอบวาระกรรมการสหกรณ์อัจฉริยะ</strong><span class="footer-version">v2.2</span><br>
+  อ้างอิง พระราชบัญญัติสหกรณ์ พ.ศ. 2542 และที่แก้ไขเพิ่มเติม · ประมวลผลในเบราว์เซอร์ ไม่เก็บหรือส่งข้อมูล<br>
+  Copyright &copy; Mr.Ruangchai Phonput — All rights reserved
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 'use strict';
-function calcY(s,e){
-  if(!s)return 0;
-  const d1=new Date(s),d2=e?new Date(e):new Date();
-  if(isNaN(d1)||isNaN(d2))return 0;
-  const ms=d2-d1;return ms<0?0:ms/(1000*60*60*24*365.25);
+var TH_M = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+var TH_MA = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+var DAY = 86400000, YEAR = DAY * 365.25;
+var $ = function(id){ return document.getElementById(id); };
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function todayISO(){ var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function parseISO(s){ var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+function toISO(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function thDate(s, full){ var d = parseISO(s); if (!d) return '—'; return d.getDate() + ' ' + (full ? TH_M : TH_MA)[d.getMonth()] + ' ' + (d.getFullYear() + 543); }
+function yrs(a, b){ var d1 = parseISO(a), d2 = b ? parseISO(b) : parseISO(todayISO()); if (!d1 || !d2) return 0; return Math.max(0, (d2 - d1) / YEAR); }
+function addYears(s, n){ var d = parseISO(s); if (!d) return ''; var y = d.getFullYear() + n, m = d.getMonth(), day = d.getDate(); var last = new Date(y, m + 1, 0).getDate(); return toISO(new Date(y, m, Math.min(day, last))); }
+function fmt(y){ return (Math.floor(y * 10) / 10).toFixed(1); }
+function ymd(y){ var t = Math.round(y * 12); var a = Math.floor(t / 12), b = t % 12; return ((a ? a + ' ปี ' : '') + (b ? b + ' เดือน' : (a ? '' : 'ไม่ถึง 1 เดือน'))).trim(); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+var ICON = {
+  ok:   '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  warn: '<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.2v.1"/>',
+  stop: '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  swap: '<path d="M17 2.1l4 4-4 4"/><path d="M3 12.2v-2a4 4 0 0 1 4-4h14M7 21.9l-4-4 4-4"/><path d="M21 11.8v2a4 4 0 0 1-4 4H3"/>'
+};
+function ic(n, extra){ return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ' + (extra || '') + '>' + ICON[n] + '</svg>'; }
+
+/* ---------- ช่องวันที่แบบ พ.ศ. (วัน / เดือน / ปี) เก็บค่าจริงเป็น ค.ศ. YYYY-MM-DD ---------- */
+function buildThaiDates(){
+  var nowBE = new Date().getFullYear() + 543;
+  document.querySelectorAll('.thdate').forEach(function(w){
+    var inp = $(w.dataset.target), lab = w.dataset.labelledby;
+    function mk(cls, ph, label){ var s = document.createElement('select'); s.className = cls; s.setAttribute('aria-label', label); s.appendChild(new Option(ph, '')); return s; }
+    var d = mk('d', 'วัน', 'วัน'), m = mk('m', 'เดือน', 'เดือน'), y = mk('y', 'ปี พ.ศ.', 'ปี พ.ศ.');
+    for (var i = 1; i <= 31; i++) d.appendChild(new Option(i, i));
+    TH_M.forEach(function(n, i){ m.appendChild(new Option(n, i + 1)); });
+    for (var yy = nowBE + 4; yy >= nowBE - 40; yy--) y.appendChild(new Option(yy, yy));
+    [d, m, y].forEach(function(s){ s.setAttribute('aria-describedby', lab); w.appendChild(s); s.addEventListener('change', sync); });
+    function sync(){
+      if (d.value && m.value && y.value) {
+        var last = new Date(+y.value - 543, +m.value, 0).getDate();
+        if (+d.value > last) d.value = String(last);
+      }
+      var full = d.value && m.value && y.value;
+      w.classList.toggle('partial', !full && !!(d.value || m.value || y.value));
+      inp.value = full ? (+y.value - 543) + '-' + pad(+m.value) + '-' + pad(+d.value) : '';
+      var f = w.closest('.field'); if (f) f.classList.remove('err-f');
+    }
+    w._set = function(iso){ var p = parseISO(iso); d.value = p ? p.getDate() : ''; m.value = p ? p.getMonth() + 1 : ''; y.value = p ? p.getFullYear() + 543 : ''; sync(); };
+    w._partial = function(){ return w.classList.contains('partial'); };
+  });
 }
-function fmt(y){return(Math.round(y*10)/10).toFixed(1)}
+function dateBox(id){ return document.querySelector('.thdate[data-target="' + id + '"]'); }
 
 function setStep(n){
-  [1,2,3].forEach(i=>{
-    const el=document.getElementById('s'+i);
-    if(i<n){el.className='step-dot done';el.textContent='✓'}
-    else if(i===n){el.className='step-dot active';el.textContent=i}
-    else{el.className='step-dot inactive';el.textContent=i}
+  [1,2,3].forEach(function(i){
+    var el = $('s' + i);
+    if (i < n) { el.className = 'step-dot done'; el.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; }
+    else if (i === n) { el.className = 'step-dot active'; el.textContent = i; }
+    else { el.className = 'step-dot inactive'; el.textContent = i; }
   });
-  [1,2].forEach(i=>{
-    const el=document.getElementById('sl'+i);
-    if(el)el.className='step-line'+(i<n?' done':'');
-  });
+  [1,2].forEach(function(i){ $('sl' + i).className = 'step-line' + (i < n ? ' done' : ''); });
 }
-
+function typeVal(){ return document.querySelector('input[name="f_tp"]:checked').value; }
 function onType(){
-  document.getElementById('grp_sub').style.display=
-    document.getElementById('f_tp').value==='s'?'':'none';
+  $('grp_sub').hidden = typeVal() !== 's';
+  if (typeVal() === 's' && document.querySelector('input[name="f_sp"]:checked').value === 'lot') { document.querySelector('input[name="f_sp"][value=""]').checked = true; onSp(); }
+}
+function toggleAdv(force){
+  var b = $('advBtn'), open = force === undefined ? b.getAttribute('aria-expanded') !== 'true' : force;
+  b.setAttribute('aria-expanded', open); $('grp_adv').hidden = !open;
+}
+function spVal(){ return document.querySelector('input[name="f_sp"]:checked').value; }
+function onSp(){
+  var sp = spVal();
+  $('fld_re').hidden = sp !== 'lot'; $('fld_dif').hidden = sp !== 'rs';
+  // จับสลากออกเกิดกับกรรมการที่มาจากการเลือกตั้ง ไม่ใช่ผู้แทน
+  if (sp === 'lot' && typeVal() === 's') { document.querySelector('input[name="f_tp"][value="n"]').checked = true; onType(); toast('กรณีจับสลากออกใช้กับกรรมการปกติ — เปลี่ยนประเภทให้แล้ว'); }
 }
 
-function getTerm(y,tp,ot,dif,rs){
-  if(rs){
-    if(y<1)return{l:'วาระ 1/1',c:'tb11',v:1};
-    if(y<2)return{l:'วาระ 1/2',c:'tb12',v:1};
-    if(y<3)return{l:'วาระ 2/1',c:'tb21',v:2};
-    if(y<4)return{l:'วาระ 2/2',c:'tb22',v:2};
-    return{l:'เกิน 2 วาระ',c:'tbov',v:2};
-  }
-  if(tp==='s'&&ot){
-    const y1=ot==='1/1'||ot==='2/1',v1=!dif;
-    if(v1)return y1?{l:'วาระ 1/1',c:'tb11',v:1}:{l:'วาระ 1/2',c:'tb12',v:1};
-    return y1?{l:'วาระ 2/1',c:'tb21',v:2}:{l:'วาระ 2/2',c:'tb22',v:2};
-  }
-  if(y<1)return{l:'วาระ 1/1',c:'tb11',v:1};
-  if(y<2)return{l:'วาระ 1/2',c:'tb12',v:1};
-  if(y<3)return{l:'วาระ 2/1',c:'tb21',v:2};
-  if(y<4)return{l:'วาระ 2/2',c:'tb22',v:2};
-  return{l:'เกิน 2 วาระ',c:'tbov',v:2};
+function fail(fieldId, msg, errId){
+  var f = $(fieldId); f.classList.add('err-f');
+  if (errId && msg) $(errId).textContent = msg;
+  f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+  var t = f.querySelector('select,input:not([type=hidden])'); if (t) t.focus();
+  f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  return false;
 }
 
-function getAlerts(y,dout,term){
-  const al=[];
-  if(dout){
-    if(y<=2)al.push({c:'ainf',i:'ℹ️',m:`พ้นจากตำแหน่งในวาระที่ 1 (${fmt(y)} ปี) — สามารถสมัครรับเลือกตั้งได้ทันที วาระใหม่จะเริ่มที่ 1/1`});
-    else al.push({c:'awk',i:'⚠️',m:`พ้นจากตำแหน่งในวาระที่ 2 (${fmt(y)} ปี) — ต้องเว้นวรรค 1 ชุดการเลือกตั้งก่อนกลับมาสมัคร`});
+/* ---------- อ่านและตรวจข้อมูล ---------- */
+function readForm(){
+  document.querySelectorAll('.err-f').forEach(function(e){ e.classList.remove('err-f'); });
+  var v = {
+    name: $('f_name').value.replace(/\s+/g, ' ').trim(),
+    di: $('f_di').value, dout: $('f_do').value, tp: typeVal(),
+    ot: $('f_ot').value, od: $('f_od').value, prev: $('f_prev').checked,
+    sp: spVal(), dif: $('f_dif').value, re: $('f_re').value
+  };
+  v.rs = v.sp === 'rs'; v.lot = v.sp === 'lot';
+  var today = todayISO();
+  if (dateBox('f_di')._partial()) return fail('fld_di', 'กรุณาเลือกให้ครบทั้งวัน เดือน และปี', 'err_di');
+  if (!v.di) return fail('fld_di', 'กรุณาเลือกวันที่เข้ารับตำแหน่ง', 'err_di');
+  if (v.di > today) return fail('fld_di', 'วันที่เข้ารับตำแหน่งต้องไม่เป็นวันในอนาคต', 'err_di');
+  if (dateBox('f_do')._partial()) return fail('fld_do', 'กรุณาเลือกให้ครบทั้งวัน เดือน และปี หรือเว้นว่างทั้งหมด', 'err_do');
+  if (v.dout && v.dout < v.di) return fail('fld_do', 'วันที่พ้นตำแหน่งต้องไม่อยู่ก่อนวันที่เข้ารับตำแหน่ง', 'err_do');
+  if (v.dout && v.dout > today) return fail('fld_do', 'วันที่พ้นตำแหน่งยังไม่ถึง — ถ้ายังดำรงตำแหน่งอยู่ให้เว้นว่าง', 'err_do');
+  if (v.tp === 's') {
+    if (!v.ot) return fail('fld_ot');
+    if (dateBox('f_od')._partial()) return fail('fld_od', 'กรุณาเลือกให้ครบทั้งวัน เดือน และปี หรือเว้นว่างทั้งหมด', 'err_od');
+    if (v.od && v.od < v.di) return fail('fld_od', 'วันครบวาระของกรรมการที่ออกต้องอยู่หลังวันที่ผู้แทนเข้ารับตำแหน่ง', 'err_od');
+  }
+  if (v.lot) {
+    if (dateBox('f_re')._partial()) { toggleAdv(true); return fail('fld_re', 'กรุณาเลือกให้ครบทั้งวัน เดือน และปี', 'err_re'); }
+    if (!v.re) { toggleAdv(true); return fail('fld_re', 'กรุณาเลือกวันที่จับสลากออกและได้รับเลือกตั้งใหม่', 'err_re'); }
+    if (v.re <= v.di) { toggleAdv(true); return fail('fld_re', 'วันที่จับสลากออกต้องอยู่หลังวันที่เข้ารับตำแหน่ง', 'err_re'); }
+    if (v.re > today) { toggleAdv(true); return fail('fld_re', 'วันที่จับสลากออกต้องไม่เป็นวันในอนาคต', 'err_re'); }
+    if (v.dout && v.re > v.dout) { toggleAdv(true); return fail('fld_re', 'วันที่จับสลากออกต้องไม่อยู่หลังวันที่พ้นตำแหน่ง', 'err_re'); }
+    if (yrs(v.di, v.re) >= 2) { toggleAdv(true); return fail('fld_re', 'การจับสลากออกเกิดภายในวาระแรก (ไม่เกิน 2 ปีนับจากวันเข้ารับตำแหน่ง) — โปรดตรวจสอบวันที่', 'err_re'); }
+  }
+  if (v.rs) {
+    if (!v.dif) { toggleAdv(true); return fail('fld_dif', 'กรุณาเลือกวันที่เริ่มดำรงตำแหน่งครั้งแรก', 'err_dif'); }
+    if (v.dif > v.di) { toggleAdv(true); return fail('fld_dif', 'วันที่เริ่มครั้งแรกต้องไม่อยู่หลังวันที่เข้ารับตำแหน่ง', 'err_dif'); }
+    if (yrs(v.dif, v.di) > 8) { toggleAdv(true); return fail('fld_dif', 'วันที่เริ่มครั้งแรกย้อนหลังเกิน 8 ปี — โปรดตรวจสอบอีกครั้ง', 'err_dif'); }
+  }
+  return v;
+}
+
+/* ---------- คำนวณ ---------- */
+var TERM_CLS = { '11': 'tb11', '12': 'tb12', '21': 'tb21', '22': 'tb22' };
+function compute(v){
+  var end = v.dout || todayISO(), r = { v: v };
+  if (v.tp === 's' && !v.rs) {
+    // ผู้แทน: รับช่วงวาระที่เหลือ — วาระของตนเอง = 2 ถ้าเคยเป็นกรรมการติดต่อกันมาแล้ว 1 วาระ
+    var own = v.prev ? 2 : 1, startYear = +v.ot.split('/')[1];
+    var elapsed = yrs(v.di, end);
+    var year = startYear + Math.floor(elapsed);
+    var ended = v.od ? end >= v.od : year > 2;
+    var near = !ended && v.od && yrs(end, v.od) <= 0.5;
+    var termEnd = v.od || addYears(v.di, 3 - startYear);   // ประมาณการเมื่อไม่ทราบวันครบวาระจริง
+    r.isSub = true; r.own = own; r.year = Math.min(2, Math.max(1, year)); r.ended = ended; r.near = near;
+    r.y = elapsed; r.eqY = Math.min(4, (own - 1) * 2 + (startYear - 1) + elapsed);
+    r.termNo = own; r.termEnd = termEnd; r.termEndKnown = !!v.od;
+    r.label = ended ? 'ครบวาระที่รับช่วง' : 'วาระ ' + own + '/' + r.year;
+    r.cls = ended ? (own === 2 ? 'tbov' : 'tblt') : TERM_CLS[own + '' + r.year];
+    r.needBreak = own === 2;
+  } else if (v.lot) {
+    // จับสลากออกแล้วได้รับเลือกใหม่: วาระที่ 2 เริ่มวันได้รับเลือก อยู่ได้ 2 ปี
+    var y2 = yrs(v.re, end), yIn = Math.min(2, Math.floor(y2) + 1);
+    r.isLot = true; r.start = v.di; r.y = yrs(v.di, end); r.y2 = y2; r.y1 = yrs(v.di, v.re);
+    r.eqY = Math.min(4, 2 + y2); r.termNo = 2;
+    r.t1End = v.re; r.t2End = addYears(v.re, 2);
+    r.label = y2 >= 2 ? 'ครบ 2 วาระ' : 'วาระ 2/' + yIn;
+    r.cls = y2 >= 2 ? 'tbov' : TERM_CLS['2' + yIn];
+    r.needBreak = true;
+  } else {
+    var start = v.rs && v.dif ? v.dif : v.di;
+    var y = yrs(start, end);
+    r.start = start; r.y = y; r.eqY = Math.min(4, y);
+    r.termNo = y < 2 ? 1 : 2;
+    var t = y < 1 ? '11' : y < 2 ? '12' : y < 3 ? '21' : y < 4 ? '22' : '';
+    r.label = t ? 'วาระ ' + t[0] + '/' + t[1] : 'เกิน 2 วาระ';
+    r.cls = t ? TERM_CLS[t] : 'tbov';
+    r.t1End = addYears(start, 2); r.t2End = addYears(start, 4);
+    r.needBreak = y > 2;
+  }
+  if (v.dout) { r.cls = 'tblt'; r.label = 'พ้นตำแหน่งในวาระที่ ' + r.termNo; }
+  r.alerts = alerts(r);
+  return r;
+}
+
+function alerts(r){
+  var v = r.v, al = [];
+  if (v.dout) {
+    if (r.needBreak) al.push(['awk', 'warn', 'พ้นตำแหน่งในวาระที่ 2 (ดำรงตำแหน่ง ' + ymd(r.isSub ? r.eqY : r.y) + ') — ต้อง<b>เว้นวรรค</b>ก่อนสมัครรับเลือกตั้งอีกครั้ง ตามระยะที่ข้อบังคับของสหกรณ์กำหนด']);
+    else al.push(['ainf', 'info', 'พ้นตำแหน่งในวาระที่ 1 — <b>สมัครรับเลือกตั้งได้ทันที</b> หากได้รับเลือกและดำรงตำแหน่งต่อเนื่อง จะนับเป็นวาระที่ 2']);
     return al;
   }
-  if(y>=4)al.push({c:'aer',i:'⛔',m:`ปีสะสมเกิน 4 ปีติดต่อกัน (${fmt(y)} ปี) — ขัดเงื่อนไขตาม พ.ร.บ.สหกรณ์ ต้องเว้นวรรค 1 ชุดการเลือกตั้ง`});
-  else if(y>=3)al.push({c:'awk',i:'⚠️',m:`ใกล้ครบ 4 ปี (สะสม ${fmt(y)} ปี) — เหลืออีก ${fmt(4-y)} ปีจะครบ 2 วาระ ควรเตรียมการเลือกตั้งครั้งหน้า`});
-  else if(y>=2)al.push({c:'awk',i:'⚠️',m:`เข้าสู่วาระที่ 2 แล้ว (สะสม ${fmt(y)} ปี) — ยังดำรงต่อได้อีก ${fmt(4-y)} ปี`});
-  else al.push({c:'aok',i:'✅',m:`ดำรงตำแหน่งได้ตามปกติ (${fmt(y)} ปี) — ยังอยู่ในวาระที่ 1 เหลือ ${fmt(4-y)} ปีจึงจะครบ 2 วาระ`});
+  if (r.isSub) {
+    if (r.ended && r.own === 2) al.push(['aer', 'stop', 'ครบวาระที่ 2 ที่รับช่วงแล้ว' + (r.termEndKnown ? ' (' + thDate(r.termEnd, true) + ')' : '') + ' — ต้องพ้นจากตำแหน่งและ<b>เว้นวรรค</b>ก่อนสมัครใหม่']);
+    else if (r.ended) al.push(['aext', 'info', 'ครบวาระที่รับช่วงจากผู้ที่ตนแทนแล้ว — หากได้รับเลือกตั้งใหม่ต่อเนื่อง จะนับเป็น<b>วาระที่ 2</b>']);
+    else if (r.near) al.push(['awk', 'warn', 'ใกล้ครบวาระที่รับช่วง — สิ้นสุด ' + thDate(r.termEnd, true) + ' ควรเตรียมการเลือกตั้งในการประชุมใหญ่ครั้งหน้า']);
+    else al.push(['aok', 'ok', 'ดำรงตำแหน่งผู้แทนได้ตามปกติ — อยู่ในตำแหน่งได้ถึง' + (r.termEndKnown ? ' ' + thDate(r.termEnd, true) : 'ประมาณ ' + thDate(r.termEnd, true) + ' (ประมาณการ)')]);
+    if (!r.termEndKnown) al.push(['ainf', 'info', 'ยังไม่ได้ระบุวันครบวาระของกรรมการที่ออก — วันสิ้นสุดเป็นการประมาณจากวาระที่เลือก']);
+    if (r.own === 1) al.push(['ainf', 'info', 'ผู้แทนไม่เริ่มนับวาระใหม่ แต่อยู่ในตำแหน่งเท่าวาระที่เหลือของผู้ที่ตนแทน']);
+    return al;
+  }
+  if (r.isLot) {
+    if (r.y2 >= 2) al.push(['aer', 'stop', 'ครบวาระที่ 2 แล้ว (' + thDate(r.t2End, true) + ') — ดำรงตำแหน่งครบ 2 วาระติดต่อกัน <b>ต้องพ้นจากตำแหน่งและเว้นวรรค</b> ก่อนสมัครใหม่']);
+    else if (r.y2 >= 1) al.push(['awk', 'warn', 'อยู่ปีสุดท้ายของวาระที่ 2 — ครบวาระวันที่ <b>' + thDate(r.t2End, true) + '</b> (อีก ' + ymd(2 - r.y2) + ') หลังจากนั้นต้องเว้นวรรค']);
+    else al.push(['aok', 'ok', 'ดำรงตำแหน่งได้ตามปกติ — อยู่ในวาระที่ 2 นับจากวันได้รับเลือกใหม่ ' + thDate(v.re, true) + ' ครบวาระวันที่ ' + thDate(r.t2End, true)]);
+    al.push(['ainf', 'info', 'วาระแรกสิ้นสุดเมื่อจับสลากออก (ดำรงตำแหน่ง ' + ymd(r.y1) + ') ระยะเวลาติดต่อกันทั้งหมดจึงประมาณ ' + ymd(r.y1 + 2) + ' ไม่ใช่ 4 ปี']);
+    return al;
+  }
+  var y = r.y;
+  if (y >= 4) al.push(['aer', 'stop', 'ดำรงตำแหน่งติดต่อกันเกิน 2 วาระ (' + ymd(y) + ') — <b>ขัดเงื่อนไขตาม พ.ร.บ.สหกรณ์</b> ต้องพ้นจากตำแหน่งและเว้นวรรคก่อนสมัครใหม่']);
+  else if (y >= 3) al.push(['awk', 'warn', 'อยู่ปีสุดท้ายของวาระที่ 2 — ครบ 2 วาระวันที่ <b>' + thDate(r.t2End, true) + '</b> (อีก ' + ymd(4 - y) + ') หลังจากนั้นต้องเว้นวรรค']);
+  else if (y >= 2) al.push(['awk', 'warn', 'อยู่ในวาระที่ 2 แล้ว — ดำรงตำแหน่งต่อได้อีก ' + ymd(4 - y) + ' (ถึง ' + thDate(r.t2End, true) + ') จากนั้นต้องเว้นวรรค']);
+  else al.push(['aok', 'ok', 'ดำรงตำแหน่งได้ตามปกติ — อยู่ในวาระที่ 1 ครบวาระวันที่ ' + thDate(r.t1End, true) + ' และหากได้รับเลือกใหม่ต่อเนื่อง ดำรงตำแหน่งได้ถึง ' + thDate(r.t2End, true)]);
+  if (v.rs) al.push(['ainf', 'info', 'นับปีต่อเนื่องจากวันที่เริ่มครั้งแรก ' + thDate(v.dif, true) + ' เพราะกลับมาแทนตำแหน่งของตนเอง']);
   return al;
 }
 
+/* ---------- แสดงผล ---------- */
+var last = null;
 function doCheck(){
-  const name=document.getElementById('f_name').value.trim()||'กรรมการ';
-  const di=document.getElementById('f_di').value;
-  const dout=document.getElementById('f_do').value;
-  const tp=document.getElementById('f_tp').value;
-  const ot=document.getElementById('f_ot').value;
-  const dif=document.getElementById('f_dif').value;
-  const rs=document.getElementById('f_rs').checked;
-
-  if(!di){
-    const fld=document.getElementById('fld_di');
-    fld.classList.add('err-f');
-    document.getElementById('f_di').focus();
-    setTimeout(()=>fld.classList.remove('err-f'),2500);
-    return;
-  }
-
+  var v = readForm(); if (!v) return;
   setStep(2);
-  setTimeout(()=>{
-    setStep(3);
-    showResult(name,di,dout,tp,ot,dif,rs);
-  },400);
+  setTimeout(function(){ setStep(3); show(compute(v)); }, 350);
 }
 
-function showResult(name,di,dout,tp,ot,dif,rs){
-  const start=(rs||dif)?(dif||di):di;
-  const y=calcY(start,dout);
-  const pct=Math.min(100,(y/4)*100);
-  const term=getTerm(y,tp,ot,dif,rs);
-  const alerts=getAlerts(y,dout,term);
-
-  document.getElementById('r_av').textContent=tp==='s'?'🔄':'🧑‍💼';
-  document.getElementById('r_name').textContent=name;
-  document.getElementById('r_type_pill').textContent=tp==='s'?'ผู้แทน':'กรรมการปกติ';
-  document.getElementById('r_status_pill').textContent=dout?'พ้นตำแหน่งแล้ว':y>=4?'เกินกำหนด':'ดำรงตำแหน่ง';
-
-  const tel=document.getElementById('r_term');
-  tel.className='tbadge '+(dout?'tblt':term.c);
-  tel.textContent=dout?`พ้นจากตำแหน่ง (วาระที่ ${term.v})`:term.l;
-
-  // Animate counters
-  animNum('r_yrs',0,parseFloat(fmt(y)),1,'');
-  animNum('r_vara',0,term.v,0,'');
-  animNum('r_pct',0,Math.round(pct),0,'%');
-
-  document.getElementById('r_plbl').textContent=fmt(y)+' ปี';
-
-  const pf=document.getElementById('r_pf');
-  pf.style.width='0%';
-  pf.style.background=y>=4?'#E03030':y>=2?'var(--orange)':'var(--navy3)';
-  setTimeout(()=>pf.style.width=pct+'%',100);
-
-  document.getElementById('r_alerts').innerHTML=alerts.map(a=>
-    `<div class="alert ${a.c}"><span class="ai">${a.i}</span><span>${a.m}</span></div>`
-  ).join('');
-
-  const res=document.getElementById('result');
-  res.style.display='block';
-  res.classList.remove('animate');
-  void res.offsetWidth;
-  res.classList.add('animate');
-  setTimeout(()=>res.scrollIntoView({behavior:'smooth',block:'start'}),50);
+function timeline(r){
+  var items = [], today = todayISO(), endRef = r.v.dout || today;
+  if (r.isSub) {
+    items.push(['เข้ารับตำแหน่ง (ผู้แทน)', r.v.di]);
+    items.push(['สิ้นสุดวาระที่รับช่วง' + (r.termEndKnown ? '' : ' (ประมาณการ)'), r.termEnd]);
+  } else if (r.isLot) {
+    items.push(['เข้ารับตำแหน่ง (วาระที่ 1)', r.start]);
+    items.push(['จับสลากออก + ได้รับเลือกใหม่ (เริ่มวาระที่ 2)', r.v.re]);
+    items.push(['ครบวาระที่ 2 — ครบ 2 วาระติดต่อกัน', r.t2End]);
+  } else {
+    items.push([r.v.rs ? 'เริ่มนับต่อเนื่อง (ครั้งแรก)' : 'เข้ารับตำแหน่ง', r.start]);
+    if (r.v.rs) items.push(['กลับมาดำรงตำแหน่ง', r.v.di]);
+    items.push(['ครบวาระที่ 1 (2 ปี)', r.t1End]);
+    items.push(['ครบ 2 วาระติดต่อกัน (4 ปี)', r.t2End]);
+  }
+  if (r.v.dout) items.push(['พ้นจากตำแหน่ง', r.v.dout]);
+  items.sort(function(a, b){ return a[1] < b[1] ? -1 : 1; });
+  var nowIdx = -1; items.forEach(function(it, i){ if (it[1] <= endRef) nowIdx = i; });
+  return items.map(function(it, i){
+    var cls = i < nowIdx ? 'past' : i === nowIdx ? 'now' : '';
+    return '<li class="' + cls + '"><span><i class="dot"></i>' + esc(it[0]) + '</span><b>' + thDate(it[1], true) + '</b></li>';
+  }).join('');
 }
 
-function animNum(id,from,to,dec,suffix){
-  const el=document.getElementById(id);
-  const dur=600,start=performance.now();
+function show(r){
+  last = r;
+  var v = r.v;
+  $('r_av').innerHTML = ic(v.tp === 's' ? 'swap' : 'user', 'style="width:24px;height:24px"');
+  $('r_name').textContent = v.name || 'กรรมการ (ไม่ระบุชื่อ)';
+  $('r_type_pill').textContent = v.tp === 's' ? 'ผู้แทน' : 'กรรมการปกติ';
+  var sp = $('r_status_pill');
+  var over = !v.dout && ((r.isSub && r.ended && r.own === 2) || (r.isLot && r.y2 >= 2) || (!r.isSub && !r.isLot && r.y >= 4));
+  sp.textContent = v.dout ? 'พ้นตำแหน่งแล้ว' : over ? 'ขัดเงื่อนไข' : 'ดำรงตำแหน่งอยู่';
+  sp.className = 'pill ' + (v.dout ? 'end' : over ? 'bad' : 'ok');
+
+  var tel = $('r_term'); tel.className = 'tbadge ' + r.cls; tel.textContent = r.label;
+  $('r_termdef').textContent = v.dout ? 'คำนวณถึงวันที่พ้นตำแหน่ง ' + thDate(v.dout, true)
+    : (r.isSub ? 'ผู้แทน · วาระของตนเอง ' + r.own + ' · ' : r.isLot ? 'จับสลากออกแล้วได้รับเลือกใหม่ · ' : '') + 'คำนวณถึงวันนี้ ' + thDate(todayISO(), true);
+
+  var pct = Math.round(r.eqY / 4 * 100);
+  $('r_yrs_lbl').textContent = r.isSub ? 'ปีในตำแหน่งผู้แทน' : r.isLot ? 'ปีสะสม (ติดต่อกัน)' : 'ปีสะสม';
+  animNum('r_yrs', +fmt(r.y), 1, '');
+  animNum('r_vara', r.termNo, 0, '');
+  animNum('r_pct', Math.min(100, pct), 0, '%');
+  $('r_plbl').textContent = r.isLot ? 'วาระที่ 2 ผ่านไป ' + ymd(r.y2) : (r.isSub ? 'เทียบเท่า ' : '') + ymd(r.eqY);
+  $('r_pt').setAttribute('aria-valuenow', Math.min(100, pct));
+  var pf = $('r_pf'); pf.style.width = '0%';
+  pf.style.background = v.dout ? 'var(--purple)' : r.eqY >= 4 ? 'var(--red)' : r.eqY >= 2 ? 'var(--orange)' : 'var(--navy3)';
+  setTimeout(function(){ pf.style.width = Math.min(100, pct) + '%'; }, 80);
+
+  $('r_tl').innerHTML = timeline(r);
+  $('r_alerts').innerHTML = r.alerts.map(function(a){ return '<div class="alert ' + a[0] + '">' + ic(a[1]) + '<span>' + a[2] + '</span></div>'; }).join('');
+  $('printHead').textContent = 'ผลการตรวจสอบวาระกรรมการ · พิมพ์เมื่อ ' + thDate(todayISO(), true);
+
+  var res = $('result');
+  res.style.display = 'block';
+  res.classList.remove('animate'); void res.offsetWidth; res.classList.add('animate');
+  setTimeout(function(){ res.scrollIntoView({ behavior: 'smooth', block: 'start' }); res.focus({ preventScroll: true }); }, 60);
+}
+
+function animNum(id, to, dec, suffix){
+  var el = $(id), dur = 600, t0 = performance.now();
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = to.toFixed(dec) + suffix; return; }
   function step(now){
-    const p=Math.min((now-start)/dur,1);
-    const ease=1-Math.pow(1-p,3);
-    const val=from+(to-from)*ease;
-    el.textContent=val.toFixed(dec)+suffix;
-    if(p<1)requestAnimationFrame(step);
-    else el.textContent=to.toFixed(dec)+suffix;
+    var p = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = (to * e).toFixed(dec) + suffix;
+    if (p < 1) requestAnimationFrame(step); else el.textContent = to.toFixed(dec) + suffix;
   }
   requestAnimationFrame(step);
 }
 
-function doReset(){
-  document.getElementById('result').style.display='none';
-  ['f_name','f_di','f_do','f_dif'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('f_tp').value='n';
-  document.getElementById('f_ot').value='';
-  document.getElementById('f_rs').checked=false;
-  document.getElementById('grp_sub').style.display='none';
-  setStep(1);
-  window.scrollTo({top:0,behavior:'smooth'});
+function resultText(){
+  if (!last) return '';
+  var r = last, v = r.v, tmp = document.createElement('div');
+  var lines = ['ผลการตรวจสอบวาระกรรมการสหกรณ์', 'ชื่อ: ' + (v.name || '-') + ' (' + (v.tp === 's' ? 'ผู้แทน' : 'กรรมการปกติ') + ')',
+    'เข้ารับตำแหน่ง: ' + thDate(v.di, true) + (v.dout ? ' · พ้นตำแหน่ง: ' + thDate(v.dout, true) : ''),
+    'ผล: ' + r.label + ' · ' + ymd(r.isSub ? r.eqY : r.y)];
+  $('r_tl').querySelectorAll('li').forEach(function(li){ lines.push('- ' + li.textContent.replace(/\s+/g, ' ').trim()); });
+  r.alerts.forEach(function(a){ tmp.innerHTML = a[2]; lines.push('• ' + tmp.textContent); });
+  lines.push('(ตรวจเมื่อ ' + thDate(todayISO(), true) + ')');
+  return lines.join('\n');
 }
+function copyResult(){
+  var t = resultText();
+  function done(){ toast('คัดลอกผลการตรวจสอบแล้ว'); }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+  function fallback(){
+    var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { toast('คัดลอกไม่ได้ — ลองเลือกข้อความเอง'); }
+    document.body.removeChild(ta);
+  }
+}
+var _tt = null;
+function toast(m){ var t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(_tt); _tt = setTimeout(function(){ t.classList.remove('show'); }, 2600); }
+
+function editAgain(){
+  $('result').style.display = 'none'; setStep(1);
+  $('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(function(){ $('f_name').focus({ preventScroll: true }); }, 300);
+}
+function doReset(){
+  $('result').style.display = 'none'; last = null;
+  $('f_name').value = '';
+  ['f_di','f_do','f_od','f_dif','f_re'].forEach(function(id){ dateBox(id)._set(''); });
+  document.querySelector('input[name="f_tp"][value="n"]').checked = true;
+  $('f_ot').value = ''; $('f_prev').checked = false;
+  document.querySelector('input[name="f_sp"][value=""]').checked = true; onSp();
+  onType(); toggleAdv(false);
+  document.querySelectorAll('.err-f').forEach(function(e){ e.classList.remove('err-f'); });
+  setStep(1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(function(){ $('f_name').focus({ preventScroll: true }); }, 300);
+}
+
+buildThaiDates();
 </script>
 </body>
 </html>
